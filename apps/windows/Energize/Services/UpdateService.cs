@@ -148,7 +148,13 @@ public static class UpdateService
 
         var fileName = Path.GetFileName(update.DownloadName);
         var destinationPath = Path.Combine(updatesDirectory, fileName);
-        var temporaryPath = destinationPath + ".download";
+        var temporaryPath = Path.Combine(updatesDirectory, $"{fileName}.{Guid.NewGuid():N}.download");
+
+            foreach (var staleDownload in Directory.EnumerateFiles(updatesDirectory, "*.download"))
+            {
+                try { File.Delete(staleDownload); }
+                catch { }
+            }
 
         try
         {
@@ -160,13 +166,14 @@ public static class UpdateService
 
             var totalBytes = response.Content.Headers.ContentLength ?? update.DownloadSize;
             await using var input = await response.Content.ReadAsStreamAsync(cancellationToken);
-            await using var output = new FileStream(
+            await using (var output = new FileStream(
                 temporaryPath,
                 FileMode.Create,
                 FileAccess.Write,
                 FileShare.None,
                 bufferSize: 81920,
-                useAsync: true);
+                useAsync: true))
+            {
 
             var buffer = new byte[81920];
             long bytesRead = 0;
@@ -180,6 +187,7 @@ public static class UpdateService
             }
 
             await output.FlushAsync(cancellationToken);
+            }
 
             if (!string.IsNullOrWhiteSpace(update.DownloadSha256))
             {
