@@ -1,5 +1,6 @@
 param(
     [string]$Configuration = "Release",
+    [string]$Version = "1.0.0",
     [switch]$NoZip,
     [switch]$Bundled
 )
@@ -27,6 +28,7 @@ try {
         -p:EnableMsixTooling=false `
         -p:PublishReadyToRun=false `
         -p:PublishTrimmed=false `
+        -p:Version=$Version `
         -o $appDist
 
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }

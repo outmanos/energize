@@ -18,7 +18,7 @@ $isccCandidates = @(
 
 $distDirName = if ($Bundled) { "Energize-win-x64-bundled" } else { "Energize-win-x64" }
 $outputSuffix = if ($Bundled) { "-Bundled" } else { "" }
-if ($Bundled) { & $publishScript -Bundled -NoZip } else { & $publishScript -NoZip }
+if ($Bundled) { & $publishScript -Version $Version -Bundled -NoZip } else { & $publishScript -Version $Version -NoZip }
 if ($LASTEXITCODE -ne 0) { throw "Application publish failed." }
 
 $iscc = $isccCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
