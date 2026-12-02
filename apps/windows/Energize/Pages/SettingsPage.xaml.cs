@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using Energize.Controls;
 using Energize.Services;
 using Microsoft.UI.Xaml;
@@ -44,11 +45,23 @@ public sealed partial class SettingsPage : Page
         _loading = false;
 
         LocalizeAboutDescription();
+        LocalizeAboutVersion();
         DatabasePathText.Text = AppServices.Database.DatabasePath;
         CustomCountText.Text = AppServices.Database.GetCustomFoodCount().ToString();
         TrackedCountText.Text = AppServices.Database.GetTrackedFoodCount().ToString();
     }
 
+    private void LocalizeAboutVersion()
+    {
+        var version = typeof(SettingsPage).Assembly.GetName().Version;
+        var displayVersion = version is null
+            ? "1.0.0"
+            : $"{version.Major}.{version.Minor}.{Math.Max(0, version.Build)}";
+        AboutVersionText.Text = string.Format(
+            CultureInfo.CurrentCulture,
+            LocalizationService.Get("SettingsPage_37.Text"),
+            displayVersion);
+    }
     private void LocalizeAboutDescription()
     {
         AboutDescriptionText.Inlines.Clear();

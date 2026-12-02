@@ -27,10 +27,19 @@ public sealed class AppDatabase
         var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         var dataDirectory = Path.Combine(localAppData, "Energize");
         var databasePath = Path.Combine(dataDirectory, "energize.db");
+        var migrationMarkerPath = Path.Combine(dataDirectory, "legacy-migration-complete");
+
         if (File.Exists(databasePath))
+        {
+            MarkLegacyMigrationComplete(migrationMarkerPath);
+            return databasePath;
+        }
+
+        // The pre-release Energize Lite database is copied only once. Without
+        // the marker, deleting the current database would pull the old copy back.
+        if (File.Exists(migrationMarkerPath))
             return databasePath;
 
-        // One-time migration from the pre-release Energize Lite data location.
         var legacyDataDirectory = Path.Combine(localAppData, "EnergizeLite");
         var legacyDatabasePath = Path.Combine(legacyDataDirectory, "energize-lite.db");
         if (!File.Exists(legacyDatabasePath))
@@ -45,7 +54,14 @@ public sealed class AppDatabase
                 File.Copy(legacySidecar, databasePath + suffix);
         }
 
+        MarkLegacyMigrationComplete(migrationMarkerPath);
         return databasePath;
+    }
+
+    private static void MarkLegacyMigrationComplete(string markerPath)
+    {
+        if (!File.Exists(markerPath))
+            File.WriteAllText(markerPath, "Migration complete.");
     }
     private SqliteConnection OpenConnection()
     {

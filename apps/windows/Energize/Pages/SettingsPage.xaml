@@ -164,7 +164,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <TextBlock FontSize="19" FontWeight="SemiBold" loc:Localization.Key="SettingsPage_33.Text" VerticalAlignment="Center" />
                                     <Border Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
-                                        <TextBlock FontSize="11" loc:Localization.Key="SettingsPage_37.Text" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="AboutVersionText" FontSize="11" VerticalAlignment="Center" />
                                     </Border>
                                 </StackPanel>
                                 <TextBlock x:Name="AboutDescriptionText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />

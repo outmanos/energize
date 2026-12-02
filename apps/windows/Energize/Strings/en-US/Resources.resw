@@ -203,7 +203,7 @@
   <data name="SettingsPage_33.Text" xml:space="preserve"><value>Energize Desktop</value></data>
   <data name="SettingsPage_34.Text" xml:space="preserve"><value>A local-first food tracker. Compatible with the </value></data>
   <data name="SettingsPage_35.Text" xml:space="preserve"><value>Energize Android app</value></data>
-  <data name="SettingsPage_37.Text" xml:space="preserve"><value>Version 1.0.0</value></data>
+  <data name="SettingsPage_37.Text" xml:space="preserve"><value>Version {0}</value></data>
   <data name="SettingsPage_38.Content" xml:space="preserve"><value>Show introduction</value></data>
   <data name="SettingsPage_4.Text" xml:space="preserve"><value>Choose the Fluent theme. System follows your Windows setting.</value></data>
   <data name="SettingsPage_5.Content" xml:space="preserve"><value>System</value></data>
