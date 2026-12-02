@@ -47,14 +47,6 @@ public sealed partial class SettingsPage : Page
 
         LocalizeAboutDescription();
         LocalizeAboutVersion();
-        DatabasePathText.Text = AppServices.Database.DatabasePath;
-        CustomCountText.Text = AppServices.Database.GetCustomFoodCount().ToString();
-        TrackedCountText.Text = AppServices.Database.GetTrackedFoodCount().ToString();
-        var tracking = AppServices.Database.GetTrackingSummary();
-        TrackedDaysCountText.Text = tracking.DaysTracked.ToString(CultureInfo.CurrentCulture);
-        FirstTrackedDayText.Text = tracking.FirstDay is null
-            ? LocalizationService.Get("DatabaseNoTrackingData")
-            : tracking.FirstDay.Value.ToString("d", LocalizationService.SystemCulture);
     }
 
     private void LocalizeAboutVersion()
@@ -318,24 +310,5 @@ public sealed partial class SettingsPage : Page
     {
         var dialog = new IntroductionDialog(isReplay: true) { XamlRoot = XamlRoot };
         await dialog.ShowThemedAsync();
-    }
-    private void OpenDataFolder_Click(object sender, RoutedEventArgs e)
-    {
-        var path = AppServices.Database.DatabasePath;
-        if (File.Exists(path))
-        {
-            Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"")
-            {
-                UseShellExecute = true
-            });
-        }
-        else
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            Process.Start(new ProcessStartInfo("explorer.exe", Path.GetDirectoryName(path)!)
-            {
-                UseShellExecute = true
-            });
-        }
     }
 }

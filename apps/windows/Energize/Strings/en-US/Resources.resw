@@ -195,11 +195,7 @@
   <data name="SettingsPage_26.Text" xml:space="preserve"><value>Checks the public Energize GitHub releases feed for a newer version.</value></data>
   <data name="SettingsPage_27.Content" xml:space="preserve"><value>Check for updates</value></data>
   <data name="SettingsPage_28.Content" xml:space="preserve"><value>Open release page</value></data>
-  <data name="SettingsPage_29.Text" xml:space="preserve"><value>Database</value></data>
   <data name="SettingsPage_3.Text" xml:space="preserve"><value>Appearance</value></data>
-  <data name="SettingsPage_30.Text" xml:space="preserve"><value>My foods</value></data>
-  <data name="SettingsPage_31.Text" xml:space="preserve"><value>Tracked entries</value></data>
-  <data name="SettingsPage_32.Content" xml:space="preserve"><value>Open data folder</value></data>
   <data name="SettingsPage_33.Text" xml:space="preserve"><value>Energize Desktop</value></data>
   <data name="SettingsPage_34.Text" xml:space="preserve"><value>A local-first food tracker. Compatible with the </value></data>
   <data name="SettingsPage_35.Text" xml:space="preserve"><value>Energize Android app</value></data>

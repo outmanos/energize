@@ -54,6 +54,14 @@
                                     <TextBlock FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="BackupPage_13.Text" />
                                     <TextBlock x:Name="TrackedCountText" FontSize="22" FontWeight="SemiBold" />
                                 </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="DatabaseDaysTracked.Text" />
+                                    <TextBlock x:Name="TrackedDaysCountText" FontSize="22" FontWeight="SemiBold" />
+                                </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="DatabaseFirstDay.Text" />
+                                    <TextBlock x:Name="FirstTrackedDayText" FontSize="22" FontWeight="SemiBold" />
+                                </StackPanel>
                             </StackPanel>
                             <TextBlock x:Name="DatabasePathText" FontSize="11" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>

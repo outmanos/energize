@@ -195,11 +195,7 @@
   <data name="SettingsPage_26.Text" xml:space="preserve"><value>Vérifie les versions publiques d&apos;Energize sur GitHub.</value></data>
   <data name="SettingsPage_27.Content" xml:space="preserve"><value>Rechercher des mises à jour</value></data>
   <data name="SettingsPage_28.Content" xml:space="preserve"><value>Ouvrir la page de version</value></data>
-  <data name="SettingsPage_29.Text" xml:space="preserve"><value>Base de données</value></data>
   <data name="SettingsPage_3.Text" xml:space="preserve"><value>Apparence</value></data>
-  <data name="SettingsPage_30.Text" xml:space="preserve"><value>Mes aliments</value></data>
-  <data name="SettingsPage_31.Text" xml:space="preserve"><value>Entrées suivies</value></data>
-  <data name="SettingsPage_32.Content" xml:space="preserve"><value>Ouvrir le dossier de données</value></data>
   <data name="SettingsPage_33.Text" xml:space="preserve"><value>Energize Desktop</value></data>
   <data name="SettingsPage_34.Text" xml:space="preserve"><value>Un journal alimentaire local-first. Compatible avec </value></data>
   <data name="SettingsPage_35.Text" xml:space="preserve"><value>Application Android Energize</value></data>
