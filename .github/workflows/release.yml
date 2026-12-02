@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag, for example v1.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build release files
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.version }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            $tag = $env:GITHUB_REF_NAME
+          }
+          if (-not $tag.StartsWith("v")) {
+            $tag = "v$tag"
+          }
+
+          $version = $tag.TrimStart("v")
+          .\build-installer.ps1 -Bundled -Version $version
+
+          $hashLines = Get-ChildItem .\dist -File |
+            Where-Object { $_.Name -like "Energize-Setup-Bundled-$version-x64.exe" -or $_.Name -eq "Energize-win-x64-bundled.zip" } |
+            ForEach-Object {
+              $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+              "$hash  $($_.Name)"
+            }
+          $hashLines | Set-Content .\dist\SHA256SUMS.txt -Encoding ascii
+          Add-Content $env:GITHUB_ENV "RELEASE_TAG=$tag"
+
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          $version = $tag.TrimStart("v")
+          $assets = @(
+            ".\dist\Energize-Setup-Bundled-$version-x64.exe",
+            ".\dist\Energize-win-x64-bundled.zip",
+            ".\dist\SHA256SUMS.txt"
+          )
+
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @assets --clobber
+          } else {
+            gh release create $tag @assets --title "Energize $tag" --notes "Windows installer and portable build. The bundled installer includes .NET and the Windows App Runtime."
+          }
