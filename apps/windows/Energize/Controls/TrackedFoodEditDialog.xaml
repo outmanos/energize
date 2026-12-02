@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog x:Class="Energize.Controls.TrackedFoodEditDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" Title="Edit amount" DefaultButton="Primary" PrimaryButtonClick="ContentDialog_PrimaryButtonClick" xmlns:loc="using:Energize.Services" loc:Localization.Key="TrackedFoodEditDialog_1.CloseButtonText" loc:Localization.Key2="TrackedFoodEditDialog_1.PrimaryButtonText">
+    <StackPanel Width="390" Spacing="12">
+        <TextBlock x:Name="FoodTitleText" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <NumberBox x:Name="AmountBox" HorizontalAlignment="Stretch" SpinButtonPlacementMode="Compact" ValueChanged="AmountBox_ValueChanged" loc:Localization.Key="TrackedFoodEditDialog_2.Header" />
+        <ComboBox x:Name="ServingComboBox" HorizontalAlignment="Stretch" SelectionChanged="ServingComboBox_SelectionChanged" loc:Localization.Key="TrackedFoodEditDialog_3.Header" />
+        <TextBlock x:Name="EquivalentText" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        <TextBlock x:Name="ErrorText" FontSize="12" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
+    </StackPanel>
+</ContentDialog>

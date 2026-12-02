@@ -1,0 +1,13 @@
+Swiss Food Composition Database notice
+
+The bundled Swiss food composition data is provided by the Federal Food
+Safety and Veterinary Office (FSVO), Switzerland.
+
+Source: https://naehrwertdaten.ch/en/
+Publisher: Federal Food Safety and Veterinary Office (FSVO)
+Data version: 7.x, as distributed by the Swiss Food Composition Database.
+
+The Swiss Food Composition Database is downloadable free of charge and may be
+used for commercial and scientific purposes, subject to acknowledgment of the
+source. Nutrient values are reference values and may not reflect every
+product or preparation.

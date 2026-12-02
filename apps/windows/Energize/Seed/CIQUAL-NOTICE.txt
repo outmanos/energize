@@ -1,0 +1,11 @@
+Ciqual data notice
+
+The bundled Ciqual food composition data is derived from the ANSES Ciqual
+table (Agence nationale de sécurité sanitaire de l'alimentation, de
+l'environnement et du travail).
+
+Source: https://ciqual.anses.fr/
+License: Licence Ouverte 2.0 (Etalab) / Open Licence 2.0
+
+The data is used as a reference for generic French food composition and is
+bundled locally so that searches remain available offline.

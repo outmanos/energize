@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="Energize.Pages.MealsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="using:Energize.Models" mc:Ignorable="d" Background="Transparent" xmlns:loc="using:Energize.Services">
+    <Grid Padding="30,10,30,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock FontSize="30" FontWeight="SemiBold" loc:Localization.Key="MealsPage_1.Text" />
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="14" loc:Localization.Key="MealsPage_2.Text" />
+            </StackPanel>
+            <Button Grid.Column="1" Style="{StaticResource AccentButtonStyle}" Click="CreateMeal_Click" CornerRadius="18" Padding="16,8" AutomationProperties.Name="Create meal">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="" FontSize="12" />
+                    <TextBlock loc:Localization.Key="MealsPage_3.Text" />
+                </StackPanel>
+            </Button>
+        </Grid>
+        <InfoBar x:Name="StatusInfoBar" Grid.Row="1" IsOpen="False" IsClosable="True" Margin="0,0,0,14" />
+        <Grid Grid.Row="2">
+            <ListView x:Name="MealsList" SelectionMode="None" Background="Transparent">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0,0,0,10" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:MealTemplate">
+                        <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="16,13">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{x:Bind Title}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                        <Border Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind ItemSummary}" FontSize="11" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{x:Bind IngredientSummary}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{x:Bind MacroSummary}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{x:Bind ServingSummary}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <Button Tag="{x:Bind Id}" Click="AddMeal_Click" CornerRadius="16" loc:Localization.Key="MealsPage_4.Content" />
+                                    <Button Tag="{x:Bind Id}" Click="EditMeal_Click" CornerRadius="16" loc:Localization.Key="MealsPage_5.Content" />
+                                    <Button Width="34" Height="34" Padding="0" CornerRadius="17" Tag="{x:Bind Id}" Click="DeleteMeal_Click" AutomationProperties.Name="Delete meal" ToolTipService.ToolTip="Delete meal">
+                                        <FontIcon Glyph="" FontSize="12" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <Border x:Name="EmptyState" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16" Padding="38" VerticalAlignment="Top" Visibility="Collapsed">
+                <StackPanel HorizontalAlignment="Center" Spacing="10">
+                    <FontIcon Glyph="" FontSize="30" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" loc:Localization.Key="MealsPage_6.Text" />
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextAlignment="Center" TextWrapping="Wrap" loc:Localization.Key="MealsPage_7.Text" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                        <Button Click="CreateMeal_Click" Style="{StaticResource AccentButtonStyle}" CornerRadius="16" loc:Localization.Key="MealsPage_8.Content" />
+                        <Button Click="GoToToday_Click" CornerRadius="16" loc:Localization.Key="MealsPage_9.Content" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

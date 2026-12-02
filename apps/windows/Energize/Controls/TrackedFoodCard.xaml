@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Energize.Controls.TrackedFoodCard" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" xmlns:loc="using:Energize.Services">
+    <Border x:Name="CardBorder" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="0" Margin="0,0,0,10" Tapped="CardBorder_Tapped" RightTapped="CardBorder_RightTapped">
+        <Border.ContextFlyout>
+            <MenuFlyout>
+                <MenuFlyoutItem Click="EditAmountItem_Click" loc:Localization.Key="TrackedFoodCard_1.Text" />
+                <MenuFlyoutItem Click="MoveUpItem_Click" loc:Localization.Key="TrackedFoodCard_2.Text" />
+                <MenuFlyoutItem Click="MoveDownItem_Click" loc:Localization.Key="TrackedFoodCard_3.Text" />
+                <MenuFlyoutItem Click="Decrease10Item_Click" loc:Localization.Key="TrackedFoodCard_4.Text" />
+                <MenuFlyoutItem Click="Increase10Item_Click" loc:Localization.Key="TrackedFoodCard_5.Text" />
+                <MenuFlyoutSeparator />
+                <MenuFlyoutItem Click="SetTimeItem_Click" loc:Localization.Key="TrackedFoodCard_6.Text" />
+                <MenuFlyoutItem Click="CopyItem_Click" loc:Localization.Key="TrackedFoodCard_7.Text" />
+                <MenuFlyoutItem Click="PasteItem_Click" loc:Localization.Key="TrackedFoodCard_8.Text" />
+                <MenuFlyoutItem Click="CopyToNextDayItem_Click" loc:Localization.Key="TrackedFoodCard_9.Text" />
+                <MenuFlyoutItem Click="CopyToDateItem_Click" loc:Localization.Key="TrackedFoodCard_10.Text" />
+                <MenuFlyoutItem Click="MoveToSelectedMealItem_Click" loc:Localization.Key="TrackedFoodCard_11.Text" />
+                <MenuFlyoutSeparator />
+                <MenuFlyoutItem Click="RemoveItem_Click" loc:Localization.Key="TrackedFoodCard_12.Text" />
+            </MenuFlyout>
+        </Border.ContextFlyout>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="12,0,0,12" />
+            <StackPanel Grid.Column="1" Padding="16,13,12,13" Spacing="3">
+                <StackPanel Orientation="Horizontal" Spacing="9">
+                    <TextBlock x:Name="TitleText" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="TimeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" VerticalAlignment="Center" />
+                    <FontIcon x:Name="SelectedCheck" Glyph="" FontSize="13" Visibility="Collapsed" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock x:Name="DetailText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0" Spacing="7">
+                <Button x:Name="MinusButton" Width="34" Height="34" Padding="0" CornerRadius="17" Background="Transparent" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Click="MinusButton_Click" ToolTipService.ToolTip="Remove one">
+                    <FontIcon Glyph="" FontSize="12" />
+                </Button>
+                <Button x:Name="AmountButton" MinWidth="142" Height="38" Padding="12,0" CornerRadius="19" Background="{ThemeResource SubtleFillColorSecondaryBrush}" BorderThickness="0" VerticalAlignment="Center" Click="AmountButton_Click" ToolTipService.ToolTip="Edit exact amount or serving">
+                    <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                        <TextBlock x:Name="AmountText" VerticalAlignment="Center" FontSize="13" Opacity="0.85" />
+                        <TextBlock Text="·" VerticalAlignment="Center" Opacity="0.55" />
+                        <TextBlock x:Name="CaloriesText" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="PlusButton" Width="34" Height="34" Padding="0" CornerRadius="17" Background="Transparent" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Click="PlusButton_Click" ToolTipService.ToolTip="Add one serving">
+                    <FontIcon Glyph="" FontSize="12" />
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

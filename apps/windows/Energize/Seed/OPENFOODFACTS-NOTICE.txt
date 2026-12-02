@@ -1,0 +1,12 @@
+Open Food Facts notice
+
+Product search and barcode data are provided by Open Food Facts:
+https://world.openfoodfacts.org/
+
+Open Food Facts is a free, collaborative, crowdsourced food products
+database. The database is made available under the Open Database License
+(ODbL), and individual contents are available under the Creative Commons
+Attribution-ShareAlike license.
+
+Data quality varies by product because entries are community-maintained.
+Energize Lite is not affiliated with or endorsed by Open Food Facts.

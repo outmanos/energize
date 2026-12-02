@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/apps/" />
+  <Folder Name="/apps/windows/">
+    <Project Path="apps/windows/Energize/Energize.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Verifier/Verifier.csproj" />
+  </Folder>
+</Solution>

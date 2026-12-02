@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog x:Class="Energize.Controls.OnlineSourceConsentDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" Title="Activate online database" DefaultButton="Primary" IsPrimaryButtonEnabled="False" PrimaryButtonClick="ContentDialog_PrimaryButtonClick" xmlns:loc="using:Energize.Services" loc:Localization.Key="OnlineSourceConsentDialog_1.CloseButtonText" loc:Localization.Key2="OnlineSourceConsentDialog_1.PrimaryButtonText">
+    <StackPanel Width="470" Spacing="12">
+        <TextBlock TextWrapping="Wrap" loc:Localization.Key="OnlineSourceConsentDialog_2.Text" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <HyperlinkButton NavigateUri="https://world.openfoodfacts.org/terms-of-use" loc:Localization.Key="OnlineSourceConsentDialog_3.Content" />
+            <HyperlinkButton NavigateUri="https://world.openfoodfacts.org/privacy" loc:Localization.Key="OnlineSourceConsentDialog_4.Content" />
+        </StackPanel>
+        <CheckBox x:Name="AgreementCheckBox" IsChecked="False" Checked="AgreementCheckBox_Changed" Unchecked="AgreementCheckBox_Changed">
+            <TextBlock TextWrapping="Wrap" MaxWidth="420" loc:Localization.Key="OnlineSourceConsentDialog_5.Text" />
+        </CheckBox>
+    </StackPanel>
+</ContentDialog>

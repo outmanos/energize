@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog x:Class="Energize.Controls.MealServingDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" DefaultButton="Primary" PrimaryButtonClick="ContentDialog_PrimaryButtonClick" xmlns:loc="using:Energize.Services" loc:Localization.Key="MealServingDialog_1.CloseButtonText" loc:Localization.Key2="MealServingDialog_1.PrimaryButtonText">
+    <StackPanel MinWidth="380" Spacing="12">
+        <TextBlock x:Name="DescriptionText" FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+        <ComboBox x:Name="ServingBox" HorizontalAlignment="Stretch" loc:Localization.Key="MealServingDialog_2.Header" />
+        <NumberBox x:Name="QuantityBox" Value="1" Minimum="0.01" Maximum="1000" SmallChange="1" SpinButtonPlacementMode="Compact" loc:Localization.Key="MealServingDialog_3.Header" />
+        <TextBlock x:Name="SummaryText" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock x:Name="ErrorText" FontSize="12" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
+    </StackPanel>
+</ContentDialog>

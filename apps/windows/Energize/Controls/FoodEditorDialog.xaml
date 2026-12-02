@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog x:Class="Energize.Controls.FoodEditorDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" Title="Edit food" DefaultButton="Primary" PrimaryButtonClick="ContentDialog_PrimaryButtonClick" xmlns:loc="using:Energize.Services" loc:Localization.Key="FoodEditorDialog_1.CloseButtonText" loc:Localization.Key2="FoodEditorDialog_1.PrimaryButtonText">
+    <ScrollViewer MaxHeight="650" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14" MinWidth="480">
+            <TextBlock x:Name="ErrorText" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" TextWrapping="Wrap" />
+            <TextBox x:Name="TitleTextBox" CornerRadius="8" loc:Localization.Key="FoodEditorDialog_2.Header" loc:Localization.Key2="FoodEditorDialog_2.PlaceholderText" />
+            <TextBox x:Name="EanTextBox" CornerRadius="8" loc:Localization.Key="FoodEditorDialog_3.Header" loc:Localization.Key2="FoodEditorDialog_3.PlaceholderText" />
+            <TextBlock FontWeight="SemiBold" Margin="0,6,0,0" loc:Localization.Key="FoodEditorDialog_4.Text" />
+            <Grid ColumnSpacing="10" RowSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <NumberBox x:Name="CaloriesBox" Grid.Row="0" Grid.Column="0" Minimum="0" SmallChange="1" SpinButtonPlacementMode="Compact" loc:Localization.Key="FoodEditorDialog_5.Header" />
+                <NumberBox x:Name="ProteinBox" Grid.Row="0" Grid.Column="1" Minimum="0" SmallChange="0.1" SpinButtonPlacementMode="Compact" loc:Localization.Key="FoodEditorDialog_6.Header" />
+                <NumberBox x:Name="CarbsBox" Grid.Row="1" Grid.Column="0" Minimum="0" SmallChange="0.1" SpinButtonPlacementMode="Compact" loc:Localization.Key="FoodEditorDialog_7.Header" />
+                <NumberBox x:Name="FatBox" Grid.Row="1" Grid.Column="1" Minimum="0" SmallChange="0.1" SpinButtonPlacementMode="Compact" loc:Localization.Key="FoodEditorDialog_8.Header" />
+            </Grid>
+            <Expander HorizontalAlignment="Stretch" loc:Localization.Key="FoodEditorDialog_9.Header">
+                <Grid ColumnSpacing="10" RowSpacing="10" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox x:Name="SaturatedFatBox" Grid.Row="0" Grid.Column="0" Minimum="0" SmallChange="0.1" SpinButtonPlacementMode="Compact" loc:Localization.Key="FoodEditorDialog_10.Header" />
+                    <NumberBox x:Name="FiberBox" Grid.Row="0" Grid.Column="1" Minimum="0" SmallChange="0.1" SpinButtonPlacementMode="Compact" loc:Localization.Key="FoodEditorDialog_11.Header" />
+                    <NumberBox x:Name="SugarBox" Grid.Row="1" Grid.Column="0" Minimum="0" SmallChange="0.1" SpinButtonPlacementMode="Compact" loc:Localization.Key="FoodEditorDialog_12.Header" />
+                    <NumberBox x:Name="SodiumBox" Grid.Row="1" Grid.Column="1" Minimum="0" SmallChange="1" SpinButtonPlacementMode="Compact" loc:Localization.Key="FoodEditorDialog_13.Header" />
+                </Grid>
+            </Expander>
+            <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="2">
+                    <TextBlock FontWeight="SemiBold" loc:Localization.Key="FoodEditorDialog_14.Text" />
+                    <TextBlock FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="FoodEditorDialog_15.Text" />
+                </StackPanel>
+                <Button Grid.Column="1" Click="AddServingButton_Click" loc:Localization.Key="FoodEditorDialog_16.Content" />
+            </Grid>
+            <StackPanel x:Name="ServingSizesPanel" Spacing="8" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

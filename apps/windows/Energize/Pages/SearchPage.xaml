@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="Energize.Pages.SearchPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="using:Energize.Services.NutritionSources" mc:Ignorable="d" Background="Transparent" xmlns:loc="using:Energize.Services">
+    <Grid Padding="30,10,30,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="4">
+            <TextBlock FontSize="30" FontWeight="SemiBold" loc:Localization.Key="SearchPage_1.Text" />
+            <TextBlock x:Name="SourceSummaryText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="14" />
+        </StackPanel>
+        <Grid Grid.Row="1" ColumnSpacing="10" Margin="0,18,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="QueryBox" CornerRadius="10" KeyDown="QueryBox_KeyDown" loc:Localization.Key="SearchPage_2.PlaceholderText" />
+            <ProgressRing x:Name="SearchProgress" Grid.Column="1" IsActive="False" Width="22" Height="22" Margin="10,0,14,0" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Click="Search_Click" CornerRadius="16" MinWidth="100" loc:Localization.Key="SearchPage_3.Content" />
+            <Button Grid.Column="3" Click="CreateFood_Click" CornerRadius="16" ToolTipService.ToolTip="Create a food">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <FontIcon Glyph="" FontSize="12" />
+                    <TextBlock loc:Localization.Key="SearchPage_4.Text" />
+                </StackPanel>
+            </Button>
+        </Grid>
+        <Grid Grid.Row="2">
+            <ListView x:Name="ResultsList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="ResultsList_ItemClick" Background="Transparent">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0,0,0,10" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:FoodSearchResult">
+                        <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="16,13" AutomationProperties.Name="{x:Bind Title}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Bind Title}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{x:Bind MacroSummary}" FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="9" Padding="9,4" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind SourceLabel}" FontSize="11" FontWeight="SemiBold" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <Border x:Name="EmptyState" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16" Padding="36" VerticalAlignment="Top" Visibility="Collapsed">
+                <StackPanel HorizontalAlignment="Center" Spacing="8">
+                    <FontIcon Glyph="" FontSize="30" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" loc:Localization.Key="SearchPage_5.Text" />
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextAlignment="Center" TextWrapping="Wrap" loc:Localization.Key="SearchPage_6.Text" />
+                </StackPanel>
+            </Border>
+        </Grid>
+        <InfoBar x:Name="StatusInfoBar" Grid.Row="3" IsOpen="False" IsClosable="True" VerticalAlignment="Bottom" Margin="0,12,0,0" />
+    </Grid>
+</Page>

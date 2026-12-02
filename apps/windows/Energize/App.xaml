@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application x:Class="Energize.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Energize">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <!-- Other merged dictionaries here -->
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="MacroCaloriesBrush" Color="#D69E2E" />
+                    <SolidColorBrush x:Key="MacroProteinBrush" Color="#48BB78" />
+                    <SolidColorBrush x:Key="MacroCarbsBrush" Color="#4299E1" />
+                    <SolidColorBrush x:Key="MacroFatBrush" Color="#F56565" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="MacroCaloriesBrush" Color="#B7791F" />
+                    <SolidColorBrush x:Key="MacroProteinBrush" Color="#2F855A" />
+                    <SolidColorBrush x:Key="MacroCarbsBrush" Color="#2B6CB0" />
+                    <SolidColorBrush x:Key="MacroFatBrush" Color="#C53030" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="MacroCaloriesBrush" Color="#F6C453" />
+                    <SolidColorBrush x:Key="MacroProteinBrush" Color="#68D391" />
+                    <SolidColorBrush x:Key="MacroCarbsBrush" Color="#63B3ED" />
+                    <SolidColorBrush x:Key="MacroFatBrush" Color="#FC8181" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="DialogButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="MinHeight" Value="40" />
+                <Setter Property="Padding" Value="16,7" />
+            </Style>
+            <Style x:Key="DialogPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="MinHeight" Value="40" />
+                <Setter Property="Padding" Value="16,7" />
+            </Style>
+            <Style TargetType="ContentDialog" BasedOn="{StaticResource DefaultContentDialogStyle}">
+                <Setter Property="PrimaryButtonStyle" Value="{StaticResource DialogPrimaryButtonStyle}" />
+                <Setter Property="SecondaryButtonStyle" Value="{StaticResource DialogButtonStyle}" />
+                <Setter Property="CloseButtonStyle" Value="{StaticResource DialogButtonStyle}" />
+                <Setter Property="CornerRadius" Value="20" />
+            </Style>
+            <!-- Other app resources here -->
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

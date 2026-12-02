@@ -1,0 +1,28 @@
+name: Desktop CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore .\Energize.slnx
+
+      - name: Build Windows desktop
+        run: dotnet build .\apps\windows\Energize\Energize.csproj -c Release -r win-x64 --no-restore
+
+      - name: Run verifier
+        run: dotnet run --project .\tests\Verifier\Verifier.csproj -c Release --no-restore

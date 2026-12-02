@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="Energize.Pages.ProfilePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" Background="Transparent" xmlns:loc="using:Energize.Services">
+    <Page.Resources>
+        <Style x:Key="ProfileCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+    </Page.Resources>
+    <Grid Padding="30,10,30,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock FontSize="30" FontWeight="SemiBold" loc:Localization.Key="ProfilePage_1.Text" />
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="14" loc:Localization.Key="ProfilePage_2.Text" />
+            </StackPanel>
+            <TextBlock x:Name="SaveStateText" Grid.Column="1" VerticalAlignment="Center" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Grid>
+        <InfoBar x:Name="StatusInfoBar" Grid.Row="1" IsOpen="False" IsClosable="True" Margin="0,14,0,0" />
+        <Pivot x:Name="ProfilePivot" Grid.Row="2" Margin="0,14,0,0" HorizontalContentAlignment="Stretch">
+            <PivotItem HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch" loc:Localization.Key="ProfilePage_3.Header">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch" Padding="0,0,8,20">
+                    <Grid HorizontalAlignment="Stretch">
+                        <StackPanel Spacing="14">
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <StackPanel Spacing="14">
+                                    <TextBlock FontSize="19" FontWeight="SemiBold" loc:Localization.Key="ProfilePage_4.Text" />
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <NumberBox x:Name="AgeBox" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_5.Header" />
+                                        <ComboBox x:Name="SexComboBox" Grid.Column="1" HorizontalAlignment="Stretch" SelectionChanged="ComboBox_SelectionChanged" loc:Localization.Key="ProfilePage_6.Header">
+                                            <ComboBoxItem Tag="not_specified" loc:Localization.Key="ProfilePage_7.Content" />
+                                            <ComboBoxItem Tag="female" loc:Localization.Key="ProfilePage_8.Content" />
+                                            <ComboBoxItem Tag="male" loc:Localization.Key="ProfilePage_9.Content" />
+                                            <ComboBoxItem Tag="diverse" loc:Localization.Key="ProfilePage_10.Content" />
+                                        </ComboBox>
+                                    </Grid>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <NumberBox x:Name="WeightBox" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_11.Header" />
+                                        <NumberBox x:Name="HeightBox" Grid.Column="1" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_12.Header" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <StackPanel Spacing="16">
+                                    <TextBlock FontSize="19" FontWeight="SemiBold" loc:Localization.Key="ProfilePage_13.Text" />
+                                    <StackPanel Spacing="4">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock VerticalAlignment="Center" loc:Localization.Key="ProfilePage_14.Text" />
+                                            <TextBlock x:Name="ActivityValueText" Grid.Column="1" FontWeight="SemiBold" MinWidth="42" TextAlignment="Right" />
+                                        </Grid>
+                                        <Slider x:Name="ActivitySlider" Minimum="1" Maximum="2" StepFrequency="0.05" SmallChange="0.05" LargeChange="0.1" AutomationProperties.Name="Activity level" ValueChanged="ActivitySlider_ValueChanged" />
+                                        <TextBlock x:Name="ActivityDescriptionText" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <ComboBox x:Name="WeightTargetComboBox" HorizontalAlignment="Stretch" SelectionChanged="ComboBox_SelectionChanged" loc:Localization.Key="ProfilePage_15.Header">
+                                        <ComboBoxItem Tag="strong_loss" loc:Localization.Key="ProfilePage_16.Content" />
+                                        <ComboBoxItem Tag="moderate_loss" loc:Localization.Key="ProfilePage_17.Content" />
+                                        <ComboBoxItem Tag="slight_loss" loc:Localization.Key="ProfilePage_18.Content" />
+                                        <ComboBoxItem Tag="maintaining" loc:Localization.Key="ProfilePage_19.Content" />
+                                        <ComboBoxItem Tag="slight_gain" loc:Localization.Key="ProfilePage_20.Content" />
+                                        <ComboBoxItem Tag="moderate_gain" loc:Localization.Key="ProfilePage_21.Content" />
+                                        <ComboBoxItem Tag="strong_gain" loc:Localization.Key="ProfilePage_22.Content" />
+                                    </ComboBox>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <StackPanel Spacing="14">
+                                    <TextBlock FontSize="19" FontWeight="SemiBold" loc:Localization.Key="ProfilePage_23.Text" />
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <NumberBox x:Name="ProteinRatioBox" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_24.Header" />
+                                        <NumberBox x:Name="CarbsRatioBox" Grid.Column="1" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_25.Header" />
+                                        <NumberBox x:Name="FatRatioBox" Grid.Column="2" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_26.Header" />
+                                    </Grid>
+                                    <TextBlock x:Name="RatioSumText" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <StackPanel Spacing="14">
+                                    <TextBlock FontSize="19" FontWeight="SemiBold" loc:Localization.Key="ProfilePage_27.Text" />
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <NumberBox x:Name="CaloriesTargetBox" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_28.Header" />
+                                        <NumberBox x:Name="ProteinTargetBox" Grid.Column="1" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_29.Header" />
+                                        <NumberBox x:Name="CarbsTargetBox" Grid.Column="2" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_30.Header" />
+                                        <NumberBox x:Name="FatTargetBox" Grid.Column="3" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_31.Header" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="CalculateTargetsButton" Style="{StaticResource AccentButtonStyle}" Click="CalculateTargets_Click" loc:Localization.Key="ProfilePage_32.Content" />
+                                <Button Width="40" Height="40" Padding="0" CornerRadius="20" AutomationProperties.Name="About the calculation" ToolTipService.ToolTip="About the calculation" Click="ShowCalculationInfo_Click">
+                                    <FontIcon Glyph="" FontSize="16" />
+                                </Button>
+                            </StackPanel>
+                            <TextBlock x:Name="TargetRequirementsText" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </PivotItem>
+            <PivotItem HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch" loc:Localization.Key="ProfilePage_33.Header">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch" Padding="0,0,8,20">
+                    <Grid HorizontalAlignment="Stretch">
+                        <StackPanel Spacing="14">
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <StackPanel Spacing="14">
+                                    <TextBlock FontSize="19" FontWeight="SemiBold" loc:Localization.Key="ProfilePage_34.Text" />
+                                    <NumberBox x:Name="DistributionCaloriesBox" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_35.Header" />
+                                    <TextBlock FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" loc:Localization.Key="ProfilePage_36.Text" />
+                                    <StackPanel Spacing="12">
+                                        <StackPanel Spacing="5">
+                                            <Grid>
+                                                <TextBlock loc:Localization.Key="ProfilePage_37.Text" />
+                                                <TextBlock x:Name="EnergyProteinText" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" />
+                                            </Grid>
+                                            <ProgressBar x:Name="EnergyProteinBar" Height="7" Foreground="{ThemeResource MacroProteinBrush}" />
+                                        </StackPanel>
+                                        <StackPanel Spacing="5">
+                                            <Grid>
+                                                <TextBlock loc:Localization.Key="ProfilePage_38.Text" />
+                                                <TextBlock x:Name="EnergyCarbsText" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" />
+                                            </Grid>
+                                            <ProgressBar x:Name="EnergyCarbsBar" Height="7" Foreground="{ThemeResource MacroCarbsBrush}" />
+                                        </StackPanel>
+                                        <StackPanel Spacing="5">
+                                            <Grid>
+                                                <TextBlock loc:Localization.Key="ProfilePage_39.Text" />
+                                                <TextBlock x:Name="EnergyFatText" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" />
+                                            </Grid>
+                                            <ProgressBar x:Name="EnergyFatBar" Height="7" Foreground="{ThemeResource MacroFatBrush}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock x:Name="EnergySummaryText" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <StackPanel Spacing="14">
+                                    <TextBlock FontSize="19" FontWeight="SemiBold" loc:Localization.Key="ProfilePage_40.Text" />
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <NumberBox x:Name="DistributionProteinRatioBox" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_41.Header" />
+                                        <NumberBox x:Name="DistributionCarbsRatioBox" Grid.Column="1" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_42.Header" />
+                                        <NumberBox x:Name="DistributionFatRatioBox" Grid.Column="2" SpinButtonPlacementMode="Compact" ValueChanged="NumberBox_ValueChanged" loc:Localization.Key="ProfilePage_43.Header" />
+                                    </Grid>
+                                    <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" loc:Localization.Key="ProfilePage_44.Text" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </PivotItem>
+            <PivotItem HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch" loc:Localization.Key="ProfilePage_45.Header">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch" Padding="0,0,8,20">
+                    <Grid HorizontalAlignment="Stretch">
+                        <StackPanel Spacing="14">
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" loc:Localization.Key="ProfilePage_46.Text" />
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <Expander IsExpanded="True" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" loc:Localization.Key="ProfilePage_47.Header">
+                                    <StackPanel x:Name="VitaminsPanel" Spacing="10" Margin="0,8,0,4" />
+                                </Expander>
+                            </Border>
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" loc:Localization.Key="ProfilePage_48.Header">
+                                    <StackPanel x:Name="MineralsPanel" Spacing="10" Margin="0,8,0,4" />
+                                </Expander>
+                            </Border>
+                            <Border Style="{StaticResource ProfileCardStyle}">
+                                <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" loc:Localization.Key="ProfilePage_49.Header">
+                                    <StackPanel x:Name="FatsAndOtherPanel" Spacing="10" Margin="0,8,0,4" />
+                                </Expander>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</Page>

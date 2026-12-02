@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="Energize.Pages.TodayPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="using:Energize.Models" xmlns:controls="using:Energize.Controls" mc:Ignorable="d" Background="Transparent" xmlns:loc="using:Energize.Services">
+    <Grid Padding="30,10,30,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" HorizontalAlignment="Stretch">
+            <InfoBar x:Name="StatusInfoBar" IsOpen="False" Severity="Informational" Title="Food removed" HorizontalAlignment="Center" HorizontalContentAlignment="Stretch" MinWidth="420" MaxWidth="760" Margin="0,0,0,14">
+                <InfoBar.ActionButton>
+                    <Button x:Name="UndoButton" Click="UndoButton_Click" loc:Localization.Key="TodayPage_1.Content" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+        </Grid>
+        <Grid Grid.Row="1" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="PageTitleText" FontSize="30" FontWeight="SemiBold" loc:Localization.Key="TodayPage_2.Text" />
+                <TextBlock x:Name="TrackingGreetingText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="14" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Width="38" Height="38" Padding="0" CornerRadius="19" Click="PreviousDay_Click" AutomationProperties.Name="Previous day" ToolTipService.ToolTip="Previous day">
+                    <FontIcon Glyph="" FontSize="14" />
+                </Button>
+                <Button x:Name="DateButton" Click="DateButton_Click" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="19" Padding="18,8" AutomationProperties.Name="Choose tracking date" ToolTipService.ToolTip="Choose date">
+                    <TextBlock x:Name="DateText" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </Button>
+                <Button Width="38" Height="38" Padding="0" CornerRadius="19" Click="NextDay_Click" AutomationProperties.Name="Next day" ToolTipService.ToolTip="Next day">
+                    <FontIcon Glyph="" FontSize="14" />
+                </Button>
+                <Button x:Name="TodayButton" Click="TodayButton_Click" CornerRadius="18" AutomationProperties.Name="Go to today" ToolTipService.ToolTip="Jump to today" loc:Localization.Key="TodayPage_4.Content" />
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="2" ColumnSpacing="12" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="14" Padding="16,13">
+                <StackPanel Spacing="7">
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" loc:Localization.Key="TodayPage_5.Text" />
+                    <TextBlock x:Name="CaloriesValueText" FontSize="26" FontWeight="SemiBold" />
+                    <ProgressBar x:Name="CaloriesProgress" Height="4" Foreground="{ThemeResource MacroCaloriesBrush}" />
+                    <TextBlock x:Name="CaloriesTargetText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="11" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="14" Padding="16,13">
+                <StackPanel Spacing="7">
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" loc:Localization.Key="TodayPage_6.Text" />
+                    <TextBlock x:Name="ProteinValueText" FontSize="26" FontWeight="SemiBold" />
+                    <ProgressBar x:Name="ProteinProgress" Height="4" Foreground="{ThemeResource MacroProteinBrush}" />
+                    <TextBlock x:Name="ProteinTargetText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="11" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="14" Padding="16,13">
+                <StackPanel Spacing="7">
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" loc:Localization.Key="TodayPage_7.Text" />
+                    <TextBlock x:Name="CarbsValueText" FontSize="26" FontWeight="SemiBold" />
+                    <ProgressBar x:Name="CarbsProgress" Height="4" Foreground="{ThemeResource MacroCarbsBrush}" />
+                    <TextBlock x:Name="CarbsTargetText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="11" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="3" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="14" Padding="16,13">
+                <StackPanel Spacing="7">
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" loc:Localization.Key="TodayPage_8.Text" />
+                    <TextBlock x:Name="FatValueText" FontSize="26" FontWeight="SemiBold" />
+                    <ProgressBar x:Name="FatProgress" Height="4" Foreground="{ThemeResource MacroFatBrush}" />
+                    <TextBlock x:Name="FatTargetText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="11" />
+                </StackPanel>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="3" ColumnSpacing="18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16" Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="1">
+                            <TextBlock FontSize="18" FontWeight="SemiBold" loc:Localization.Key="TodayPage_9.Text" />
+                            <TextBlock x:Name="QuickAddTargetText" FontSize="11" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Visibility="Collapsed" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <Button Width="34" Height="34" Padding="0" CornerRadius="17" Click="SearchFoodsFromQuickAdd_Click" AutomationProperties.Name="Search My foods with this query" ToolTipService.ToolTip="Search My foods with this query">
+                                <FontIcon Glyph="" FontSize="12" />
+                            </Button>
+                            <Button Width="34" Height="34" Padding="0" CornerRadius="17" Click="AddCustomFoodFromQuickAdd_Click" AutomationProperties.Name="Add food" ToolTipService.ToolTip="Add food">
+                                <FontIcon Glyph="" FontSize="12" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <TextBox x:Name="FoodSearchBox" Grid.Row="1" TextChanged="FoodSearchBox_TextChanged" KeyDown="FoodSearchBox_KeyDown" Margin="0,0,0,10" CornerRadius="10" loc:Localization.Key="TodayPage_10.PlaceholderText" />
+                    <ListView x:Name="QuickFoodList" Grid.Row="2" IsItemClickEnabled="False" SelectionMode="None" Background="Transparent">
+                        <ListView.Resources>
+                            <Style x:Key="QuickAddFoodItemStyle" TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="0,2" />
+                            </Style>
+                            <Style x:Key="QuickAddActionsItemStyle" TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="0" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListViewItem">
+                                            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                            <controls:QuickAddItemContainerStyleSelector x:Key="QuickAddItemContainerStyleSelector" FoodStyle="{StaticResource QuickAddFoodItemStyle}" ActionsStyle="{StaticResource QuickAddActionsItemStyle}" />
+                        </ListView.Resources>
+                        <ListView.ItemContainerStyleSelector>
+                            <StaticResource ResourceKey="QuickAddItemContainerStyleSelector" />
+                        </ListView.ItemContainerStyleSelector>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="models:QuickAddListItem">
+                                <StackPanel>
+                                    <Border Visibility="{x:Bind FoodVisibility}" Padding="10,9" CornerRadius="9" Background="Transparent" Tag="{x:Bind Food}" PointerPressed="QuickFoodItem_PointerPressed" PointerMoved="QuickFoodItem_PointerMoved" PointerReleased="QuickFoodItem_PointerReleased" PointerCanceled="QuickFoodItem_PointerCanceled" PointerCaptureLost="QuickFoodItem_PointerCaptureLost" AutomationProperties.Name="{x:Bind Title}" ToolTipService.ToolTip="Drag into a meal or click plus to add">
+                                        <Border.ContextFlyout>
+                                            <MenuFlyout>
+                                                <MenuFlyoutItem Tag="{x:Bind Food}" Click="QuickAddAddAmount_Click" loc:Localization.Key="TodayPage_11.Text" />
+                                                <MenuFlyoutItem Tag="{x:Bind Food}" Click="QuickAddEditFood_Click" loc:Localization.Key="TodayPage_12.Text" />
+                                            </MenuFlyout>
+                                        </Border.ContextFlyout>
+                                        <Grid ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{x:Bind MacroSummary}" FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Width="32" Height="32" Padding="0" CornerRadius="16" Background="Transparent" Tag="{x:Bind Food}" Click="QuickAddFoodButton_Click" Loaded="QuickAddAddButton_Loaded" PreviewKeyDown="QuickAddAddButton_PreviewKeyDown" AutomationProperties.Name="{x:Bind Title}" ToolTipService.ToolTip="{x:Bind Title}">
+                                                <FontIcon Glyph="" FontSize="12" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Visibility="{x:Bind ActionsVisibility}" Spacing="9" Margin="0,6,0,10" AutomationProperties.Name="Quick Add actions">
+                                        <FontIcon Glyph="" FontSize="26" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind NoResultsVisibility}" />
+                                        <TextBlock Visibility="{x:Bind NoResultsVisibility}" FontSize="12" TextAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="TodayPage_13.Text" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                            <Button Click="AddCustomFoodFromQuickAdd_Click" Style="{StaticResource AccentButtonStyle}" CornerRadius="14" AutomationProperties.Name="Add a new food using the current search text" ToolTipService.ToolTip="Add a new food using the current search text" loc:Localization.Key="TodayPage_14.Content" />
+                                            <Button Click="SearchDatabasesFromQuickAdd_Click" CornerRadius="14" AutomationProperties.Name="Search food databases with this query" ToolTipService.ToolTip="Search food databases with this query" loc:Localization.Key="TodayPage_15.Content" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <Border x:Name="QuickAddEmptyState" Grid.Row="2" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="22" Visibility="Collapsed">
+                        <StackPanel HorizontalAlignment="Center" Spacing="9">
+                            <FontIcon Glyph="" FontSize="26" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="QuickAddEmptyTitle" FontSize="16" FontWeight="SemiBold" TextAlignment="Center" loc:Localization.Key="TodayPage_16.Text" />
+                            <TextBlock x:Name="QuickAddEmptyDetail" FontSize="12" TextAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="TodayPage_17.Text" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+            <Grid x:Name="TrackedPaneGrid" Grid.Column="1" Background="Transparent" AllowDrop="True" DragOver="TrackedDrop_DragOver" Drop="TrackedDrop_Drop" Tapped="TrackedPane_Tapped">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Margin="2,0,2,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock FontSize="18" FontWeight="SemiBold" loc:Localization.Key="TodayPage_18.Text" />
+                        <Border Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="9" Padding="8,2" VerticalAlignment="Center">
+                            <TextBlock x:Name="TrackedCountText" FontSize="11" FontWeight="SemiBold" />
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                        <Button x:Name="SelectAllButton" Width="32" Height="32" Padding="0" CornerRadius="16" Click="SelectAll_Click" AutomationProperties.Name="Select all tracked foods" ToolTipService.ToolTip="Select all (Ctrl+A)" ToolTipService.Placement="Bottom">
+                            <FontIcon x:Name="SelectAllIcon" Glyph="" FontSize="13" />
+                        </Button>
+                        <Button Width="32" Height="32" Padding="0" CornerRadius="16" Click="SaveDayAsMeal_Click" AutomationProperties.Name="Save selected foods as a meal" ToolTipService.ToolTip="Save selected foods as a meal">
+                            <FontIcon Glyph="" FontSize="13" />
+                        </Button>
+                        <Button Width="32" Height="32" Padding="0" CornerRadius="16" Click="CopySelected_Click" AutomationProperties.Name="Copy selected tracked foods" ToolTipService.ToolTip="Copy selected (Ctrl+C)">
+                            <FontIcon Glyph="" FontSize="13" />
+                        </Button>
+                        <Button Width="32" Height="32" Padding="0" CornerRadius="16" Click="PasteDay_Click" AutomationProperties.Name="Paste tracked foods" ToolTipService.ToolTip="Paste (Ctrl+V)">
+                            <FontIcon Glyph="" FontSize="13" />
+                        </Button>
+                        <Button Width="32" Height="32" Padding="0" CornerRadius="16" Click="DeleteSelected_Click" AutomationProperties.Name="Delete selected tracked foods" ToolTipService.ToolTip="Delete selected (Delete)">
+                            <FontIcon Glyph="" FontSize="13" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+                    <StackPanel>
+                        <StackPanel x:Name="TrackedListPanel" />
+                        <Border x:Name="EmptyStatePanel" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16" Padding="34" Margin="0,4,0,0">
+                            <StackPanel HorizontalAlignment="Center" Spacing="8">
+                                <FontIcon Glyph="" FontSize="30" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" loc:Localization.Key="TodayPage_19.Text" />
+                                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextAlignment="Center" MaxWidth="320" TextWrapping="Wrap" loc:Localization.Key="TodayPage_20.Text" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+                <Canvas x:Name="DragOverlayCanvas" Grid.RowSpan="2" IsHitTestVisible="False" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

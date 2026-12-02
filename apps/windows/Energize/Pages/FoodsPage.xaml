@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="Energize.Pages.FoodsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:models="using:Energize.Models" mc:Ignorable="d" Background="Transparent" xmlns:loc="using:Energize.Services">
+    <Grid Padding="30,10,30,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock FontSize="30" FontWeight="SemiBold" loc:Localization.Key="FoodsPage_1.Text" />
+                <TextBlock x:Name="FoodCountText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="14" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Click="PasteFood_Click" CornerRadius="16" loc:Localization.Key="FoodsPage_2.Content" />
+                <Button Style="{StaticResource AccentButtonStyle}" Click="AddFood_Click" CornerRadius="18" Padding="16,8" AutomationProperties.Name="Add food">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="" FontSize="12" />
+                        <TextBlock loc:Localization.Key="FoodsPage_3.Text" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <InfoBar x:Name="StatusInfoBar" Grid.Row="1" IsOpen="False" Severity="Success" Margin="0,0,0,14" />
+        <TextBox x:Name="SearchBox" Grid.Row="2" Margin="0,0,0,12" CornerRadius="10" TextChanged="SearchBox_TextChanged" loc:Localization.Key="FoodsPage_4.PlaceholderText" />
+        <Grid Grid.Row="3">
+            <ListView x:Name="FoodsList" SelectionMode="None" Background="Transparent">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0,0,0,10" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Food">
+                        <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="16,13">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Bind Title}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{x:Bind MacroSummary}" FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{x:Bind ServingSummary}" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <Button Tag="{x:Bind Id}" Click="EditFood_Click" CornerRadius="16" loc:Localization.Key="FoodsPage_5.Content" />
+                                    <Button Width="34" Height="34" Padding="0" CornerRadius="17" Tag="{x:Bind Id}" Click="CopyFood_Click" AutomationProperties.Name="Copy food" ToolTipService.ToolTip="Copy food">
+                                        <FontIcon Glyph="" FontSize="12" />
+                                    </Button>
+                                    <Button Width="34" Height="34" Padding="0" CornerRadius="17" Tag="{x:Bind Id}" Click="DuplicateFood_Click" AutomationProperties.Name="Duplicate food" ToolTipService.ToolTip="Duplicate food">
+                                        <FontIcon Glyph="" FontSize="12" />
+                                    </Button>
+                                    <Button Width="34" Height="34" Padding="0" CornerRadius="17" Tag="{x:Bind Id}" Click="DeleteFood_Click" AutomationProperties.Name="Delete food" ToolTipService.ToolTip="Delete food">
+                                        <FontIcon Glyph="" FontSize="12" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <Border x:Name="EmptyState" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16" Padding="38" VerticalAlignment="Top">
+                <StackPanel HorizontalAlignment="Center" Spacing="10">
+                    <FontIcon Glyph="" FontSize="30" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="EmptyTitleText" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" loc:Localization.Key="FoodsPage_6.Text" />
+                    <TextBlock x:Name="EmptyDetailText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextAlignment="Center" TextWrapping="Wrap" loc:Localization.Key="FoodsPage_7.Text" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                        <Button Click="AddFood_Click" Style="{StaticResource AccentButtonStyle}" CornerRadius="16" loc:Localization.Key="FoodsPage_8.Content" />
+                        <Button Click="SearchFoods_Click" CornerRadius="16" loc:Localization.Key="FoodsPage_9.Content" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

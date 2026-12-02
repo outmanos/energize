@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\apps\windows\Energize\Models\*.cs" Link="Models\%(Filename)%(Extension)" />
+    <Compile Remove="..\..\apps\windows\Energize\Models\QuickAddActionsItem.cs" />
+    <Compile Include="..\..\apps\windows\Energize\Data\*.cs" Link="Data\%(Filename)%(Extension)" />
+    <Compile Include="..\..\apps\windows\Energize\Services\EncryptionService.cs" Link="Services\EncryptionService.cs" />
+    <Compile Include="..\..\apps\windows\Energize\Services\SearchText.cs" Link="Services\SearchText.cs" />
+    <Compile Include="..\..\apps\windows\Energize\Services\NutritionSources\CiqualService.cs" Link="Services\NutritionSources\CiqualService.cs" />
+    <Compile Include="..\..\apps\windows\Energize\Services\NutritionSources\SwissFoodDatabaseService.cs" Link="Services\NutritionSources\SwissFoodDatabaseService.cs" />
+    <Content Include="..\..\apps\windows\Energize\Seed\catalogue-seed.json" Link="Seed\catalogue-seed.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\apps\windows\Energize\Seed\ciqual-foods.json" Link="Seed\ciqual-foods.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\apps\windows\Energize\Seed\sfcd.csv" Link="Seed\sfcd.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

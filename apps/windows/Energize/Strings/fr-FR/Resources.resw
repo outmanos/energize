@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="BackupPage_1.Text" xml:space="preserve"><value>Sauvegarde et restauration</value></data>
+  <data name="BackupPage_10.Content" xml:space="preserve"><value>Chiffrer et exporter</value></data>
+  <data name="BackupPage_11.Text" xml:space="preserve"><value>Base de données locale</value></data>
+  <data name="BackupPage_12.Text" xml:space="preserve"><value>Mes aliments</value></data>
+  <data name="BackupPage_13.Text" xml:space="preserve"><value>Entrées suivies</value></data>
+  <data name="BackupPage_14.Content" xml:space="preserve"><value>Ouvrir le dossier de données</value></data>
+  <data name="BackupPage_2.Text" xml:space="preserve"><value>Sauvegardes portables pour Energize.</value></data>
+  <data name="BackupPage_3.Text" xml:space="preserve"><value>Importer une sauvegarde</value></data>
+  <data name="BackupPage_4.Text" xml:space="preserve"><value>Chargez une sauvegarde Energize brute ou chiffrée. Fusion conserve vos données actuelles. Remplacer repart d'une base vide.</value></data>
+  <data name="BackupPage_5.Content" xml:space="preserve"><value>Fusionner</value></data>
+  <data name="BackupPage_6.Content" xml:space="preserve"><value>Tout remplacer</value></data>
+  <data name="BackupPage_7.Text" xml:space="preserve"><value>Exporter une sauvegarde</value></data>
+  <data name="BackupPage_8.Text" xml:space="preserve"><value>Exportez un fichier JSON lisible ou une sauvegarde `.aes` chiffrée par mot de passe.</value></data>
+  <data name="BackupPage_9.Content" xml:space="preserve"><value>Exporter le JSON</value></data>
+  <data name="FoodEditorDialog_1.CloseButtonText" xml:space="preserve"><value>Annuler</value></data>
+  <data name="FoodEditorDialog_1.PrimaryButtonText" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="FoodEditorDialog_10.Header" xml:space="preserve"><value>Acides gras saturés (g)</value></data>
+  <data name="FoodEditorDialog_11.Header" xml:space="preserve"><value>Fibres (g)</value></data>
+  <data name="FoodEditorDialog_12.Header" xml:space="preserve"><value>Sucres (g)</value></data>
+  <data name="FoodEditorDialog_13.Header" xml:space="preserve"><value>Sodium (mg)</value></data>
+  <data name="FoodEditorDialog_14.Text" xml:space="preserve"><value>Portions</value></data>
+  <data name="FoodEditorDialog_15.Text" xml:space="preserve"><value>Une portion n&apos;est qu&apos;un raccourci. Les valeurs nutritionnelles restent pour 100 g/ml.</value></data>
+  <data name="FoodEditorDialog_16.Content" xml:space="preserve"><value>Ajouter une portion</value></data>
+  <data name="FoodEditorDialog_2.Header" xml:space="preserve"><value>Nom de l&apos;aliment</value></data>
+  <data name="FoodEditorDialog_2.PlaceholderText" xml:space="preserve"><value>ex. Œuf</value></data>
+  <data name="FoodEditorDialog_3.Header" xml:space="preserve"><value>Code-barres / EAN (facultatif)</value></data>
+  <data name="FoodEditorDialog_3.PlaceholderText" xml:space="preserve"><value>Laisser vide si inconnu</value></data>
+  <data name="FoodEditorDialog_4.Text" xml:space="preserve"><value>Valeurs nutritionnelles pour 100 g/ml</value></data>
+  <data name="FoodEditorDialog_5.Header" xml:space="preserve"><value>Calories (kcal)</value></data>
+  <data name="FoodEditorDialog_6.Header" xml:space="preserve"><value>Protéines (g)</value></data>
+  <data name="FoodEditorDialog_7.Header" xml:space="preserve"><value>Glucides (g)</value></data>
+  <data name="FoodEditorDialog_8.Header" xml:space="preserve"><value>Matières grasses (g)</value></data>
+  <data name="FoodEditorDialog_9.Header" xml:space="preserve"><value>Nutrition complémentaire</value></data>
+  <data name="FoodsPage_1.Text" xml:space="preserve"><value>Mes aliments</value></data>
+  <data name="FoodsPage_2.Content" xml:space="preserve"><value>Coller</value></data>
+  <data name="FoodsPage_3.Text" xml:space="preserve"><value>Ajouter un aliment</value></data>
+  <data name="FoodsPage_4.PlaceholderText" xml:space="preserve"><value>Recherchez dans vos aliments…</value></data>
+  <data name="FoodsPage_5.Content" xml:space="preserve"><value>Modifier</value></data>
+  <data name="FoodsPage_6.Text" xml:space="preserve"><value>Vos aliments apparaîtront ici.</value></data>
+  <data name="FoodsPage_7.Text" xml:space="preserve"><value>Recherchez un aliment ou ajoutez le vôtre.</value></data>
+  <data name="FoodsPage_8.Content" xml:space="preserve"><value>Ajouter un aliment</value></data>
+  <data name="FoodsPage_9.Content" xml:space="preserve"><value>Rechercher des aliments</value></data>
+  <data name="IntroductionDialog_1.CloseButtonText" xml:space="preserve"><value>Passer</value></data>
+  <data name="IntroductionDialog_1.PrimaryButtonText" xml:space="preserve"><value>Continuer</value></data>
+  <data name="IntroductionDialog_10.Text" xml:space="preserve"><value>Hors ligne · Suisse</value></data>
+  <data name="IntroductionDialog_11.Text" xml:space="preserve"><value>Open Food Facts</value></data>
+  <data name="IntroductionDialog_12.Text" xml:space="preserve"><value>En ligne · produits de marque et codes-barres</value></data>
+  <data name="IntroductionDialog_13.Text" xml:space="preserve"><value>Open Food Facts est un service en ligne. Les recherches envoient votre texte et des métadonnées supplémentaires à ce fournisseur. Avant de l&apos;activer, consultez la politique de confidentialité et les conditions d&apos;utilisation.</value></data>
+  <data name="IntroductionDialog_14.Content" xml:space="preserve"><value>Conditions d&apos;utilisation</value></data>
+  <data name="IntroductionDialog_15.Content" xml:space="preserve"><value>Politique de confidentialité</value></data>
+  <data name="IntroductionDialog_16.Text" xml:space="preserve"><value>Je comprends que les recherches sont envoyées à ce fournisseur, que je reconnais la politique de confidentialité liée et que j&apos;accepte les conditions d&apos;utilisation, le cas échéant.</value></data>
+  <data name="IntroductionDialog_17.Text" xml:space="preserve"><value>Cochez la case de consentement pour activer Open Food Facts.</value></data>
+  <data name="IntroductionDialog_18.Text" xml:space="preserve"><value>Vos besoins nutritionnels personnels</value></data>
+  <data name="IntroductionDialog_19.Text" xml:space="preserve"><value>Ces valeurs définissent vos objectifs initiaux. Vous pourrez tout ajuster dans Profil.</value></data>
+  <data name="IntroductionDialog_2.Text" xml:space="preserve"><value>Bienvenue dans Energize</value></data>
+  <data name="IntroductionDialog_20.Header" xml:space="preserve"><value>Âge (ans)</value></data>
+  <data name="IntroductionDialog_21.Header" xml:space="preserve"><value>Sexe</value></data>
+  <data name="IntroductionDialog_22.Content" xml:space="preserve"><value>Non précisé</value></data>
+  <data name="IntroductionDialog_23.Content" xml:space="preserve"><value>Femme</value></data>
+  <data name="IntroductionDialog_24.Content" xml:space="preserve"><value>Homme</value></data>
+  <data name="IntroductionDialog_25.Content" xml:space="preserve"><value>Autre</value></data>
+  <data name="IntroductionDialog_26.Header" xml:space="preserve"><value>Poids (kg)</value></data>
+  <data name="IntroductionDialog_27.Header" xml:space="preserve"><value>Taille (cm)</value></data>
+  <data name="IntroductionDialog_28.Text" xml:space="preserve"><value>Niveau d&apos;activité (NAP)</value></data>
+  <data name="IntroductionDialog_29.Header" xml:space="preserve"><value>Objectif de poids</value></data>
+  <data name="IntroductionDialog_3.Text" xml:space="preserve"><value>Un petit journal alimentaire local-first. Votre liste d&apos;aliments, vos journées et votre profil restent sur ce PC.</value></data>
+  <data name="IntroductionDialog_30.Content" xml:space="preserve"><value>Perte importante (-20 %)</value></data>
+  <data name="IntroductionDialog_31.Content" xml:space="preserve"><value>Perte modérée (-15 %)</value></data>
+  <data name="IntroductionDialog_32.Content" xml:space="preserve"><value>Perte légère (-10 %)</value></data>
+  <data name="IntroductionDialog_33.Content" xml:space="preserve"><value>Maintien</value></data>
+  <data name="IntroductionDialog_34.Content" xml:space="preserve"><value>Gain léger (+10 %)</value></data>
+  <data name="IntroductionDialog_35.Content" xml:space="preserve"><value>Gain modéré (+15 %)</value></data>
+  <data name="IntroductionDialog_36.Content" xml:space="preserve"><value>Gain important (+20 %)</value></data>
+  <data name="IntroductionDialog_37.Text" xml:space="preserve"><value>Objectifs quotidiens suggérés</value></data>
+  <data name="IntroductionDialog_4.Text" xml:space="preserve"><value>Vous pouvez rechercher dans Ciqual et Open Food Facts, créer votre liste d&apos;aliments, copier des repas entre les jours et exporter des sauvegardes compatibles Energize.</value></data>
+  <data name="IntroductionDialog_5.Text" xml:space="preserve"><value>Bienvenue dans Energize</value></data>
+  <data name="IntroductionDialog_6.Text" xml:space="preserve"><value>Un journal alimentaire local-first. Choisissez vos sources de données maintenant. Vous pourrez les modifier dans Réglages.</value></data>
+  <data name="IntroductionDialog_7.Text" xml:space="preserve"><value>Ciqual</value></data>
+  <data name="IntroductionDialog_8.Text" xml:space="preserve"><value>Hors ligne · Table de composition des aliments française</value></data>
+  <data name="IntroductionDialog_9.Text" xml:space="preserve"><value>Base de données suisse de composition des aliments</value></data>
+  <data name="MainPage_1.Content" xml:space="preserve"><value>Suivi</value></data>
+  <data name="MainPage_2.Content" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="MainPage_3.Content" xml:space="preserve"><value>Aliments</value></data>
+  <data name="MainPage_4.Content" xml:space="preserve"><value>Repas</value></data>
+  <data name="MainPage_5.Content" xml:space="preserve"><value>Profil</value></data>
+  <data name="MainPage_6.Content" xml:space="preserve"><value>Sauvegarde</value></data>
+  <data name="MealEditorDialog_1.CloseButtonText" xml:space="preserve"><value>Annuler</value></data>
+  <data name="MealEditorDialog_1.PrimaryButtonText" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="MealEditorDialog_2.Header" xml:space="preserve"><value>Nom du repas</value></data>
+  <data name="MealEditorDialog_2.PlaceholderText" xml:space="preserve"><value>Par exemple, taboulé</value></data>
+  <data name="MealEditorDialog_3.Text" xml:space="preserve"><value>Ingrédients</value></data>
+  <data name="MealEditorDialog_4.Text" xml:space="preserve"><value>Aliment</value></data>
+  <data name="MealEditorDialog_5.Text" xml:space="preserve"><value>Quantité (g)</value></data>
+  <data name="MealEditorDialog_6.Text" xml:space="preserve"><value>Portions</value></data>
+  <data name="MealEditorDialog_7.Text" xml:space="preserve"><value>Facultatif. La première portion est utilisée par défaut lorsque ce repas est ajouté. Les ingrédients sont mis à l&apos;échelle proportionnellement.</value></data>
+  <data name="MealEditorDialog_8.Content" xml:space="preserve"><value>Ajouter une portion</value></data>
+  <data name="MealEditorDialog_9.Text" xml:space="preserve"><value>Ajoutez au moins un ingrédient.</value></data>
+  <data name="MealServingDialog_1.CloseButtonText" xml:space="preserve"><value>Annuler</value></data>
+  <data name="MealServingDialog_1.PrimaryButtonText" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="MealServingDialog_2.Header" xml:space="preserve"><value>Portion</value></data>
+  <data name="MealServingDialog_3.Header" xml:space="preserve"><value>Nombre de portions</value></data>
+  <data name="MealsPage_1.Text" xml:space="preserve"><value>Repas</value></data>
+  <data name="MealsPage_2.Text" xml:space="preserve"><value>Des combinaisons réutilisables de vos aliments.</value></data>
+  <data name="MealsPage_3.Text" xml:space="preserve"><value>Créer un repas</value></data>
+  <data name="MealsPage_4.Content" xml:space="preserve"><value>Ajouter aujourd&apos;hui</value></data>
+  <data name="MealsPage_5.Content" xml:space="preserve"><value>Modifier</value></data>
+  <data name="MealsPage_6.Text" xml:space="preserve"><value>Vos repas apparaîtront ici.</value></data>
+  <data name="MealsPage_7.Text" xml:space="preserve"><value>Suivez vos aliments une fois, puis enregistrez-les comme repas réutilisable.</value></data>
+  <data name="MealsPage_8.Content" xml:space="preserve"><value>Créer un repas</value></data>
+  <data name="MealsPage_9.Content" xml:space="preserve"><value>Aller à aujourd&apos;hui</value></data>
+  <data name="OnlineSourceConsentDialog_1.CloseButtonText" xml:space="preserve"><value>Annuler</value></data>
+  <data name="OnlineSourceConsentDialog_1.PrimaryButtonText" xml:space="preserve"><value>Confirmer et activer</value></data>
+  <data name="OnlineSourceConsentDialog_2.Text" xml:space="preserve"><value>Open Food Facts est un service en ligne. Les recherches envoient votre texte et des métadonnées supplémentaires à ce fournisseur. Avant de l&apos;activer, consultez la politique de confidentialité et les conditions d&apos;utilisation.</value></data>
+  <data name="OnlineSourceConsentDialog_3.Content" xml:space="preserve"><value>Conditions d&apos;utilisation</value></data>
+  <data name="OnlineSourceConsentDialog_4.Content" xml:space="preserve"><value>Politique de confidentialité</value></data>
+  <data name="OnlineSourceConsentDialog_5.Text" xml:space="preserve"><value>Je comprends que les recherches sont envoyées à ce fournisseur, que je reconnais la politique de confidentialité liée et que j&apos;accepte les conditions d&apos;utilisation, le cas échéant.</value></data>
+  <data name="ProfilePage_1.Text" xml:space="preserve"><value>Vos besoins nutritionnels personnels</value></data>
+  <data name="ProfilePage_10.Content" xml:space="preserve"><value>Autre</value></data>
+  <data name="ProfilePage_11.Header" xml:space="preserve"><value>Poids (kg)</value></data>
+  <data name="ProfilePage_12.Header" xml:space="preserve"><value>Taille (cm)</value></data>
+  <data name="ProfilePage_13.Text" xml:space="preserve"><value>Comportement et objectif</value></data>
+  <data name="ProfilePage_14.Text" xml:space="preserve"><value>Niveau d&apos;activité (NAP)</value></data>
+  <data name="ProfilePage_15.Header" xml:space="preserve"><value>Objectif de poids</value></data>
+  <data name="ProfilePage_16.Content" xml:space="preserve"><value>Perte importante (-20 %)</value></data>
+  <data name="ProfilePage_17.Content" xml:space="preserve"><value>Perte modérée (-15 %)</value></data>
+  <data name="ProfilePage_18.Content" xml:space="preserve"><value>Perte légère (-10 %)</value></data>
+  <data name="ProfilePage_19.Content" xml:space="preserve"><value>Maintien</value></data>
+  <data name="ProfilePage_2.Text" xml:space="preserve"><value>Calculez vos besoins nutritionnels ou définissez-les vous-même.</value></data>
+  <data name="ProfilePage_20.Content" xml:space="preserve"><value>Gain léger (+10 %)</value></data>
+  <data name="ProfilePage_21.Content" xml:space="preserve"><value>Gain modéré (+15 %)</value></data>
+  <data name="ProfilePage_22.Content" xml:space="preserve"><value>Gain important (+20 %)</value></data>
+  <data name="ProfilePage_23.Text" xml:space="preserve"><value>Répartition des macros</value></data>
+  <data name="ProfilePage_24.Header" xml:space="preserve"><value>Protéines (% kcal)</value></data>
+  <data name="ProfilePage_25.Header" xml:space="preserve"><value>Glucides (% kcal)</value></data>
+  <data name="ProfilePage_26.Header" xml:space="preserve"><value>Matières grasses (% kcal)</value></data>
+  <data name="ProfilePage_27.Text" xml:space="preserve"><value>Objectifs quotidiens</value></data>
+  <data name="ProfilePage_28.Header" xml:space="preserve"><value>Calories (kcal)</value></data>
+  <data name="ProfilePage_29.Header" xml:space="preserve"><value>Protéines (g)</value></data>
+  <data name="ProfilePage_3.Header" xml:space="preserve"><value>Calculer</value></data>
+  <data name="ProfilePage_30.Header" xml:space="preserve"><value>Glucides (g)</value></data>
+  <data name="ProfilePage_31.Header" xml:space="preserve"><value>Matières grasses (g)</value></data>
+  <data name="ProfilePage_32.Content" xml:space="preserve"><value>Calculer les objectifs nutritionnels</value></data>
+  <data name="ProfilePage_33.Header" xml:space="preserve"><value>Répartition de l&apos;énergie</value></data>
+  <data name="ProfilePage_34.Text" xml:space="preserve"><value>Énergie totale</value></data>
+  <data name="ProfilePage_35.Header" xml:space="preserve"><value>Énergie (kcal)</value></data>
+  <data name="ProfilePage_36.Text" xml:space="preserve"><value>Répartition énergétique des macros</value></data>
+  <data name="ProfilePage_37.Text" xml:space="preserve"><value>Protéines</value></data>
+  <data name="ProfilePage_38.Text" xml:space="preserve"><value>Glucides</value></data>
+  <data name="ProfilePage_39.Text" xml:space="preserve"><value>Matières grasses</value></data>
+  <data name="ProfilePage_4.Text" xml:space="preserve"><value>Votre corps</value></data>
+  <data name="ProfilePage_40.Text" xml:space="preserve"><value>Répartition des macros</value></data>
+  <data name="ProfilePage_41.Header" xml:space="preserve"><value>Protéines (% kcal)</value></data>
+  <data name="ProfilePage_42.Header" xml:space="preserve"><value>Glucides (% kcal)</value></data>
+  <data name="ProfilePage_43.Header" xml:space="preserve"><value>Matières grasses (% kcal)</value></data>
+  <data name="ProfilePage_44.Text" xml:space="preserve"><value>Les protéines et les glucides apportent 4 kcal/g, les matières grasses 9 kcal/g.</value></data>
+  <data name="ProfilePage_45.Header" xml:space="preserve"><value>Micronutriments</value></data>
+  <data name="ProfilePage_46.Text" xml:space="preserve"><value>Objectifs quotidiens facultatifs en micronutriments. Laissez une valeur à 0 pour l&apos;ignorer.</value></data>
+  <data name="ProfilePage_47.Header" xml:space="preserve"><value>Vitamines</value></data>
+  <data name="ProfilePage_48.Header" xml:space="preserve"><value>Minéraux</value></data>
+  <data name="ProfilePage_49.Header" xml:space="preserve"><value>Graisses et autres</value></data>
+  <data name="ProfilePage_5.Header" xml:space="preserve"><value>Âge (ans)</value></data>
+  <data name="ProfilePage_6.Header" xml:space="preserve"><value>Sexe</value></data>
+  <data name="ProfilePage_7.Content" xml:space="preserve"><value>Non précisé</value></data>
+  <data name="ProfilePage_8.Content" xml:space="preserve"><value>Femme</value></data>
+  <data name="ProfilePage_9.Content" xml:space="preserve"><value>Homme</value></data>
+  <data name="SearchPage_1.Text" xml:space="preserve"><value>Recherche d&apos;aliments</value></data>
+  <data name="SearchPage_2.PlaceholderText" xml:space="preserve"><value>Rechercher des aliments…</value></data>
+  <data name="SearchPage_3.Content" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="SearchPage_4.Text" xml:space="preserve"><value>Créer un aliment</value></data>
+  <data name="SearchPage_5.Text" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="SearchPage_6.Text" xml:space="preserve"><value>Essayez un autre nom d&apos;aliment en français ou en anglais.</value></data>
+  <data name="SettingsPage_1.Text" xml:space="preserve"><value>Réglages</value></data>
+  <data name="SettingsPage_10.Content" xml:space="preserve"><value>English</value></data>
+  <data name="SettingsPage_11.Content" xml:space="preserve"><value>Français</value></data>
+  <data name="SettingsPage_12.Text" xml:space="preserve"><value>Sources d&apos;aliments</value></data>
+  <data name="SettingsPage_13.Text" xml:space="preserve"><value>Ciqual</value></data>
+  <data name="SettingsPage_14.Text" xml:space="preserve"><value>Hors ligne · France</value></data>
+  <data name="SettingsPage_15.Text" xml:space="preserve"><value>Base de données suisse de composition des aliments</value></data>
+  <data name="SettingsPage_16.Text" xml:space="preserve"><value>Hors ligne · Suisse</value></data>
+  <data name="SettingsPage_17.Text" xml:space="preserve"><value>Open Food Facts</value></data>
+  <data name="SettingsPage_18.Text" xml:space="preserve"><value>En ligne · produits de marque</value></data>
+  <data name="SettingsPage_19.Text" xml:space="preserve"><value>Suivi</value></data>
+  <data name="SettingsPage_2.Text" xml:space="preserve"><value>Quelques préférences pour une application local-first.</value></data>
+  <data name="SettingsPage_20.Text" xml:space="preserve"><value>Regrouper les aliments en repas</value></data>
+  <data name="SettingsPage_21.Text" xml:space="preserve"><value>Les aliments saisis à moins de 2 minutes d&apos;intervalle forment un repas.</value></data>
+  <data name="SettingsPage_22.Text" xml:space="preserve"><value>Windows</value></data>
+  <data name="SettingsPage_23.Text" xml:space="preserve"><value>Démarrer avec Windows</value></data>
+  <data name="SettingsPage_24.Text" xml:space="preserve"><value>Réduire dans la zone de notification</value></data>
+  <data name="SettingsPage_25.Text" xml:space="preserve"><value>Mises à jour</value></data>
+  <data name="SettingsPage_26.Text" xml:space="preserve"><value>Vérifie les versions publiques d&apos;Energize sur GitHub.</value></data>
+  <data name="SettingsPage_27.Content" xml:space="preserve"><value>Rechercher des mises à jour</value></data>
+  <data name="SettingsPage_28.Content" xml:space="preserve"><value>Ouvrir la page de version</value></data>
+  <data name="SettingsPage_29.Text" xml:space="preserve"><value>Base de données</value></data>
+  <data name="SettingsPage_3.Text" xml:space="preserve"><value>Apparence</value></data>
+  <data name="SettingsPage_30.Text" xml:space="preserve"><value>Mes aliments</value></data>
+  <data name="SettingsPage_31.Text" xml:space="preserve"><value>Entrées suivies</value></data>
+  <data name="SettingsPage_32.Content" xml:space="preserve"><value>Ouvrir le dossier de données</value></data>
+  <data name="SettingsPage_33.Text" xml:space="preserve"><value>Energize Desktop</value></data>
+  <data name="SettingsPage_34.Text" xml:space="preserve"><value>Un journal alimentaire local-first. Compatible avec </value></data>
+  <data name="SettingsPage_35.Text" xml:space="preserve"><value>Application Android Energize</value></data>
+  <data name="SettingsPage_37.Text" xml:space="preserve"><value>Version 1.0.0</value></data>
+  <data name="SettingsPage_38.Content" xml:space="preserve"><value>Afficher l&apos;introduction</value></data>
+  <data name="SettingsPage_4.Text" xml:space="preserve"><value>Choisissez le thème Fluent. Système suit le réglage Windows.</value></data>
+  <data name="SettingsPage_5.Content" xml:space="preserve"><value>Système</value></data>
+  <data name="SettingsPage_6.Content" xml:space="preserve"><value>Clair</value></data>
+  <data name="SettingsPage_7.Content" xml:space="preserve"><value>Sombre</value></data>
+  <data name="SettingsPage_8.Text" xml:space="preserve"><value>Langue</value></data>
+  <data name="SettingsPage_9.Text" xml:space="preserve"><value>Choisissez la langue de l&apos;application.</value></data>
+  <data name="TodayPage_1.Content" xml:space="preserve"><value>Annuler</value></data>
+  <data name="TodayPage_10.PlaceholderText" xml:space="preserve"><value>Recherchez dans vos aliments…</value></data>
+  <data name="TodayPage_11.Text" xml:space="preserve"><value>Ajouter une quantité…</value></data>
+  <data name="TodayPage_12.Text" xml:space="preserve"><value>Modifier l&apos;aliment</value></data>
+  <data name="TodayPage_13.Text" xml:space="preserve"><value>Aucun aliment correspondant.</value></data>
+  <data name="TodayPage_14.Content" xml:space="preserve"><value>Ajouter un aliment</value></data>
+  <data name="TodayPage_15.Content" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="TodayPage_16.Text" xml:space="preserve"><value>Vos aliments apparaîtront ici.</value></data>
+  <data name="TodayPage_17.Text" xml:space="preserve"><value>Recherchez un aliment ou ajoutez le vôtre.</value></data>
+  <data name="TodayPage_18.Text" xml:space="preserve"><value>Aliments suivis</value></data>
+  <data name="TodayPage_19.Text" xml:space="preserve"><value>Rien n&apos;est encore suivi</value></data>
+  <data name="TodayPage_2.Text" xml:space="preserve"><value>Suivi</value></data>
+  <data name="TodayPage_20.Text" xml:space="preserve"><value>Choisissez un aliment dans Ajout rapide. Vos totaux se mettent à jour immédiatement.</value></data>
+  <data name="TodayPage_3.Text" xml:space="preserve"><value>Une vue simple et calme de ce que vous avez mangé.</value></data>
+  <data name="TodayPage_4.Content" xml:space="preserve"><value>Aujourd&apos;hui</value></data>
+  <data name="TodayPage_5.Text" xml:space="preserve"><value>Calories</value></data>
+  <data name="TodayPage_6.Text" xml:space="preserve"><value>Protéines</value></data>
+  <data name="TodayPage_7.Text" xml:space="preserve"><value>Glucides</value></data>
+  <data name="TodayPage_8.Text" xml:space="preserve"><value>Matières grasses</value></data>
+  <data name="TodayPage_9.Text" xml:space="preserve"><value>Ajout rapide</value></data>
+  <data name="TrackedFoodCard_1.Text" xml:space="preserve"><value>Modifier la quantité / la portion…</value></data>
+  <data name="TrackedFoodCard_10.Text" xml:space="preserve"><value>Copier à une date…</value></data>
+  <data name="TrackedFoodCard_11.Text" xml:space="preserve"><value>Déplacer vers le repas sélectionné</value></data>
+  <data name="TrackedFoodCard_12.Text" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="TrackedFoodCard_2.Text" xml:space="preserve"><value>Monter</value></data>
+  <data name="TrackedFoodCard_3.Text" xml:space="preserve"><value>Descendre</value></data>
+  <data name="TrackedFoodCard_4.Text" xml:space="preserve"><value>− 10 g</value></data>
+  <data name="TrackedFoodCard_5.Text" xml:space="preserve"><value>+ 10 g</value></data>
+  <data name="TrackedFoodCard_6.Text" xml:space="preserve"><value>Définir l&apos;heure…</value></data>
+  <data name="TrackedFoodCard_7.Text" xml:space="preserve"><value>Copier</value></data>
+  <data name="TrackedFoodCard_8.Text" xml:space="preserve"><value>Coller</value></data>
+  <data name="TrackedFoodCard_9.Text" xml:space="preserve"><value>Copier au jour suivant</value></data>
+  <data name="TrackedFoodEditDialog_1.CloseButtonText" xml:space="preserve"><value>Annuler</value></data>
+  <data name="TrackedFoodEditDialog_1.PrimaryButtonText" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="TrackedFoodEditDialog_2.Header" xml:space="preserve"><value>Quantité</value></data>
+  <data name="TrackedFoodEditDialog_3.Header" xml:space="preserve"><value>Type de portion</value></data>
+  <data name="LanguageRestart" xml:space="preserve"><value>Redémarrez Energize pour appliquer le changement de langue.</value></data>
+  <data name="GreetingMorning" xml:space="preserve"><value>Bonjour !</value></data>
+  <data name="GreetingAfternoon" xml:space="preserve"><value>Bon après-midi !</value></data>
+  <data name="GreetingEvening" xml:space="preserve"><value>Bonsoir !</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Réglages</value></data>
+  <data name="AboutLead" xml:space="preserve"><value>Un journal alimentaire local-first. Compatible avec </value></data>
+  <data name="AboutAndroidApp" xml:space="preserve"><value>Application Android Energize</value></data>
+  <data name="LanguageRestartButton.Content" xml:space="preserve"><value>Redémarrer</value></data>
+  <data name="ShowGreeting.Text" xml:space="preserve"><value>Afficher le message d&apos;accueil</value></data>
+  <data name="ShowGreetingDescription.Text" xml:space="preserve"><value>Afficher un message d&apos;accueil selon l&apos;heure sur la page Suivi.</value></data>
+  <data name="ShowGreetingToggle.AutomationProperties.Name" xml:space="preserve"><value>Afficher le message d&apos;accueil</value></data>
+  <data name="BackupAndroidCompatibility.Text" xml:space="preserve"><value>Les sauvegardes chiffrées peuvent être importées par l&apos;application Android Energize. Le JSON brut ne peut pas.</value></data>
+  <data name="ActivityMostlyResting" xml:space="preserve"><value>Surtout au repos ou alité</value></data>
+  <data name="ActivitySedentary" xml:space="preserve"><value>Sédentaire, peu d&apos;exercice</value></data>
+  <data name="ActivityLightlyActive" xml:space="preserve"><value>Légèrement actif, un peu de marche ou d&apos;exercice</value></data>
+  <data name="ActivityModeratelyActive" xml:space="preserve"><value>Modérément actif, exercice régulier</value></data>
+  <data name="ActivityVeryActive" xml:space="preserve"><value>Très actif, exercice intense la plupart des jours</value></data>
+  <data name="ActivityExtremelyActive" xml:space="preserve"><value>Extrêmement actif, travail physique et entraînement intense</value></data>
+</root>
