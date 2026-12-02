@@ -125,8 +125,10 @@
                         <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" loc:Localization.Key="SettingsPage_26.Text" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <Button x:Name="CheckForUpdatesButton" Click="CheckForUpdates_Click" CornerRadius="16" AutomationProperties.Name="Check for updates" loc:Localization.Key="SettingsPage_27.Content" />
+                            <Button x:Name="DownloadUpdateButton" Click="DownloadUpdate_Click" Visibility="Collapsed" CornerRadius="16" loc:Localization.Key="SettingsPage_39.Content" />
                             <HyperlinkButton x:Name="OpenReleaseButton" Visibility="Collapsed" loc:Localization.Key="SettingsPage_28.Content" />
                         </StackPanel>
+                        <ProgressBar x:Name="UpdateDownloadProgressBar" Visibility="Collapsed" Minimum="0" Maximum="100" />
                         <InfoBar x:Name="UpdateInfoBar" IsOpen="False" IsClosable="True" />
                     </StackPanel>
                 </Border>

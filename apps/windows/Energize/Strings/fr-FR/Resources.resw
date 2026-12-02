@@ -265,4 +265,9 @@
   <data name="ActivityModeratelyActive" xml:space="preserve"><value>Modérément actif, exercice régulier</value></data>
   <data name="ActivityVeryActive" xml:space="preserve"><value>Très actif, exercice intense la plupart des jours</value></data>
   <data name="ActivityExtremelyActive" xml:space="preserve"><value>Extrêmement actif, travail physique et entraînement intense</value></data>
+  <data name="SettingsPage_39.Content" xml:space="preserve"><value>Télécharger la mise à jour</value></data>
+  <data name="UpdateDownloadingTitle" xml:space="preserve"><value>Téléchargement de la mise à jour...</value></data>
+  <data name="UpdateDownloadedTitle" xml:space="preserve"><value>Mise à jour téléchargée</value></data>
+  <data name="UpdateDownloadedMessage" xml:space="preserve"><value>L&apos;installateur va s&apos;ouvrir.</value></data>
+  <data name="UpdateDownloadFailedTitle" xml:space="preserve"><value>Impossible de télécharger la mise à jour</value></data>
 </root>

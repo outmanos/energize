@@ -10,6 +10,7 @@ namespace Energize.Pages;
 public sealed partial class SettingsPage : Page
 {
     private bool _loading;
+    private UpdateCheckResult? _availableUpdate;
 
     public SettingsPage()
     {
@@ -220,10 +221,65 @@ public sealed partial class SettingsPage : Page
 
 
 
+    private async void DownloadUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        if (_availableUpdate is null)
+            return;
+
+        CheckForUpdatesButton.IsEnabled = false;
+        DownloadUpdateButton.IsEnabled = false;
+        OpenReleaseButton.IsEnabled = false;
+        UpdateDownloadProgressBar.Value = 0;
+        UpdateDownloadProgressBar.IsIndeterminate = _availableUpdate.DownloadSize is null;
+        UpdateDownloadProgressBar.Visibility = Visibility.Visible;
+        UpdateInfoBar.Severity = InfoBarSeverity.Informational;
+        UpdateInfoBar.Title = LocalizationService.Get("UpdateDownloadingTitle");
+        UpdateInfoBar.Message = string.Empty;
+        UpdateInfoBar.IsOpen = true;
+
+        var progress = new Progress<double>(value =>
+        {
+            if (value < 0)
+                return;
+            UpdateDownloadProgressBar.IsIndeterminate = false;
+            UpdateDownloadProgressBar.Value = value * 100;
+        });
+
+        try
+        {
+            var installerPath = await UpdateService.DownloadInstallerAsync(_availableUpdate, progress);
+            UpdateInfoBar.Severity = InfoBarSeverity.Success;
+            UpdateInfoBar.Title = LocalizationService.Get("UpdateDownloadedTitle");
+            UpdateInfoBar.Message = LocalizationService.Get("UpdateDownloadedMessage");
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = installerPath,
+                UseShellExecute = true
+            });
+        }
+        catch (Exception ex)
+        {
+            UpdateInfoBar.Severity = InfoBarSeverity.Error;
+            UpdateInfoBar.Title = LocalizationService.Get("UpdateDownloadFailedTitle");
+            UpdateInfoBar.Message = ex.Message;
+        }
+        finally
+        {
+            UpdateDownloadProgressBar.Visibility = Visibility.Collapsed;
+            CheckForUpdatesButton.IsEnabled = true;
+            DownloadUpdateButton.IsEnabled = true;
+            OpenReleaseButton.IsEnabled = true;
+        }
+    }
     private async void CheckForUpdates_Click(object sender, RoutedEventArgs e)
     {
         CheckForUpdatesButton.IsEnabled = false;
         OpenReleaseButton.Visibility = Visibility.Collapsed;
+        DownloadUpdateButton.Visibility = Visibility.Collapsed;
+        DownloadUpdateButton.IsEnabled = true;
+        OpenReleaseButton.IsEnabled = true;
+        UpdateDownloadProgressBar.Visibility = Visibility.Collapsed;
+        _availableUpdate = null;
         UpdateInfoBar.Severity = InfoBarSeverity.Informational;
         UpdateInfoBar.Title = "Checking for updates…";
         UpdateInfoBar.Message = string.Empty;
@@ -241,6 +297,11 @@ public sealed partial class SettingsPage : Page
             {
                 OpenReleaseButton.NavigateUri = new Uri(result.ReleaseUrl);
                 OpenReleaseButton.Visibility = Visibility.Visible;
+                if (!string.IsNullOrWhiteSpace(result.DownloadUrl))
+                {
+                    _availableUpdate = result;
+                    DownloadUpdateButton.Visibility = Visibility.Visible;
+                }
             }
         }
         finally

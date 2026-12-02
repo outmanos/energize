@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Energize.Services;
@@ -11,12 +12,17 @@ public sealed record UpdateCheckResult(
     string Message,
     string CurrentVersion,
     string? LatestVersion = null,
-    string? ReleaseUrl = null);
+    string? ReleaseUrl = null,
+    string? DownloadUrl = null,
+    string? DownloadName = null,
+    string? DownloadSha256 = null,
+    long? DownloadSize = null);
 
 public static class UpdateService
 {
     private const string LatestReleaseUrl = "https://api.github.com/repos/outmanos/energize/releases/latest";
     private static readonly HttpClient Client = CreateClient();
+    private static readonly HttpClient DownloadClient = CreateDownloadClient();
 
     public static async Task<UpdateCheckResult> CheckForUpdatesAsync(CancellationToken cancellationToken = default)
     {
@@ -63,6 +69,39 @@ public static class UpdateService
                     ReleaseUrl: releaseUrl);
             }
 
+            string? downloadUrl = null;
+            string? downloadName = null;
+            string? downloadSha256 = null;
+            long? downloadSize = null;
+            if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var asset in assets.EnumerateArray())
+                {
+                    var assetName = asset.TryGetProperty("name", out var assetNameElement)
+                        ? assetNameElement.GetString()
+                        : null;
+                    if (string.IsNullOrWhiteSpace(assetName) ||
+                        !assetName.StartsWith("Energize-Setup-", StringComparison.OrdinalIgnoreCase) ||
+                        !assetName.EndsWith("-x64.exe", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    downloadName = assetName;
+                    downloadUrl = asset.TryGetProperty("browser_download_url", out var downloadUrlElement)
+                        ? downloadUrlElement.GetString()
+                        : null;
+                    downloadSize = asset.TryGetProperty("size", out var sizeElement) && sizeElement.TryGetInt64(out var size)
+                        ? size
+                        : null;
+                    var digest = asset.TryGetProperty("digest", out var digestElement)
+                        ? digestElement.GetString()
+                        : null;
+                    if (!string.IsNullOrWhiteSpace(digest) && digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+                        downloadSha256 = digest["sha256:".Length..];
+                    break;
+                }
+            }
             var available = latestVersion > currentVersion;
             var displayVersion = latestVersion.ToString(3);
             var message = available
@@ -77,7 +116,11 @@ public static class UpdateService
                 Message: message,
                 CurrentVersion: currentVersion.ToString(3),
                 LatestVersion: displayVersion,
-                ReleaseUrl: releaseUrl);
+                ReleaseUrl: releaseUrl,
+                DownloadUrl: downloadUrl,
+                DownloadName: downloadName,
+                DownloadSha256: downloadSha256,
+                DownloadSize: downloadSize);
         }
         catch (OperationCanceledException)
         {
@@ -89,6 +132,81 @@ public static class UpdateService
         }
     }
 
+    public static async Task<string> DownloadInstallerAsync(
+        UpdateCheckResult update,
+        IProgress<double>? progress = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(update.DownloadUrl) || string.IsNullOrWhiteSpace(update.DownloadName))
+            throw new InvalidOperationException("This release does not include a downloadable Windows installer.");
+
+        var updatesDirectory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Energize",
+            "Updates");
+        Directory.CreateDirectory(updatesDirectory);
+
+        var fileName = Path.GetFileName(update.DownloadName);
+        var destinationPath = Path.Combine(updatesDirectory, fileName);
+        var temporaryPath = destinationPath + ".download";
+
+        try
+        {
+            using var response = await DownloadClient.GetAsync(
+                update.DownloadUrl,
+                HttpCompletionOption.ResponseHeadersRead,
+                cancellationToken);
+            response.EnsureSuccessStatusCode();
+
+            var totalBytes = response.Content.Headers.ContentLength ?? update.DownloadSize;
+            await using var input = await response.Content.ReadAsStreamAsync(cancellationToken);
+            await using var output = new FileStream(
+                temporaryPath,
+                FileMode.Create,
+                FileAccess.Write,
+                FileShare.None,
+                bufferSize: 81920,
+                useAsync: true);
+
+            var buffer = new byte[81920];
+            long bytesRead = 0;
+            int read;
+            while ((read = await input.ReadAsync(buffer, cancellationToken)) > 0)
+            {
+                await output.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
+                bytesRead += read;
+                if (totalBytes is > 0)
+                    progress?.Report((double)bytesRead / totalBytes.Value);
+            }
+
+            await output.FlushAsync(cancellationToken);
+
+            if (!string.IsNullOrWhiteSpace(update.DownloadSha256))
+            {
+                await using var downloaded = File.OpenRead(temporaryPath);
+                var actualHash = Convert.ToHexString(await SHA256.HashDataAsync(downloaded, cancellationToken));
+                if (!string.Equals(actualHash, update.DownloadSha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("The downloaded update did not match the published SHA-256 digest.");
+            }
+
+            File.Move(temporaryPath, destinationPath, overwrite: true);
+            progress?.Report(1);
+            return destinationPath;
+        }
+        catch
+        {
+            if (File.Exists(temporaryPath))
+                File.Delete(temporaryPath);
+            throw;
+        }
+    }
+    private static HttpClient CreateDownloadClient()
+    {
+        var client = new HttpClient { Timeout = TimeSpan.FromMinutes(15) };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(
+            "Energize/1.0 (https://github.com/outmanos/energize)");
+        return client;
+    }
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
