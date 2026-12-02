@@ -214,6 +214,19 @@ public sealed class AppDatabase
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    public (int DaysTracked, DateTime? FirstDay) GetTrackingSummary()
+    {
+        var foods = GetAllTrackedFoods();
+        if (foods.Count == 0)
+            return (0, null);
+
+        var daysTracked = foods
+            .Select(food => BackupJson.UnixMsToLocal(food.DateEaten).Date)
+            .Distinct()
+            .Count();
+        var firstTimestamp = foods.Min(food => food.DateAdded > 0 ? food.DateAdded : food.DateEaten);
+        return (daysTracked, BackupJson.UnixMsToLocal(firstTimestamp).Date);
+    }
     public void UpsertCustomFood(Food food)
     {
         using var connection = OpenConnection();

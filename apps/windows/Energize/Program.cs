@@ -18,6 +18,7 @@ public static class Program
         {
         }
 
+        LocalizationService.SystemCulture = CultureInfo.CurrentCulture;
         var languageTag = LocalizationService.LanguageTag;
         var culture = CultureInfo.GetCultureInfo(languageTag);
         CultureInfo.DefaultThreadCurrentCulture = culture;

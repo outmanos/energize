@@ -150,6 +150,14 @@
                                     <TextBlock FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="SettingsPage_31.Text" />
                                     <TextBlock x:Name="TrackedCountText" FontSize="22" FontWeight="SemiBold" />
                                 </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="DatabaseDaysTracked.Text" />
+                                    <TextBlock x:Name="TrackedDaysCountText" FontSize="22" FontWeight="SemiBold" />
+                                </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock FontSize="11" Foreground="{ThemeResource TextFillColorSecondaryBrush}" loc:Localization.Key="DatabaseFirstDay.Text" />
+                                    <TextBlock x:Name="FirstTrackedDayText" FontSize="22" FontWeight="SemiBold" />
+                                </StackPanel>
                             </StackPanel>
                         </StackPanel>
                         <Button Grid.Column="1" Click="OpenDataFolder_Click" VerticalAlignment="Center" CornerRadius="16" loc:Localization.Key="SettingsPage_32.Content" />

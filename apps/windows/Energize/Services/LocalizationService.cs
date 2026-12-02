@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Windows.ApplicationModel.Resources;
 
 namespace Energize.Services;
@@ -24,6 +25,7 @@ public static class LocalizationService
     }
 
     public static string LanguageTag => Language == French ? "fr-FR" : "en-US";
+    public static CultureInfo SystemCulture { get; set; } = CultureInfo.CurrentCulture;
 
     private static readonly ResourceManager ResourceManager = new();
     private static readonly ResourceContext ResourceContext = CreateResourceContext();

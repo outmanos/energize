@@ -50,6 +50,11 @@ public sealed partial class SettingsPage : Page
         DatabasePathText.Text = AppServices.Database.DatabasePath;
         CustomCountText.Text = AppServices.Database.GetCustomFoodCount().ToString();
         TrackedCountText.Text = AppServices.Database.GetTrackedFoodCount().ToString();
+        var tracking = AppServices.Database.GetTrackingSummary();
+        TrackedDaysCountText.Text = tracking.DaysTracked.ToString(CultureInfo.CurrentCulture);
+        FirstTrackedDayText.Text = tracking.FirstDay is null
+            ? LocalizationService.Get("DatabaseNoTrackingData")
+            : tracking.FirstDay.Value.ToString("d", LocalizationService.SystemCulture);
     }
 
     private void LocalizeAboutVersion()

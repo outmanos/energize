@@ -270,4 +270,7 @@
   <data name="UpdateDownloadedTitle" xml:space="preserve"><value>Update downloaded</value></data>
   <data name="UpdateDownloadedMessage" xml:space="preserve"><value>The installer is opening.</value></data>
   <data name="UpdateDownloadFailedTitle" xml:space="preserve"><value>Could not download the update</value></data>
+  <data name="DatabaseDaysTracked.Text" xml:space="preserve"><value>Days tracked</value></data>
+  <data name="DatabaseFirstDay.Text" xml:space="preserve"><value>First day you tracked</value></data>
+  <data name="DatabaseNoTrackingData" xml:space="preserve"><value>No entries</value></data>
 </root>

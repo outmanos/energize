@@ -270,4 +270,7 @@
   <data name="UpdateDownloadedTitle" xml:space="preserve"><value>Mise à jour téléchargée</value></data>
   <data name="UpdateDownloadedMessage" xml:space="preserve"><value>L&apos;installateur va s&apos;ouvrir.</value></data>
   <data name="UpdateDownloadFailedTitle" xml:space="preserve"><value>Impossible de télécharger la mise à jour</value></data>
+  <data name="DatabaseDaysTracked.Text" xml:space="preserve"><value>Jours suivis</value></data>
+  <data name="DatabaseFirstDay.Text" xml:space="preserve"><value>Premier jour suivi</value></data>
+  <data name="DatabaseNoTrackingData" xml:space="preserve"><value>Aucune entrée</value></data>
 </root>
