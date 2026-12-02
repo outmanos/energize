@@ -30,7 +30,7 @@ public sealed partial class MainPage : Page
 
         _introductionShown = true;
         var dialog = new IntroductionDialog { XamlRoot = XamlRoot };
-        await dialog.ShowAsync();
+        await dialog.ShowThemedAsync();
     }
 
 

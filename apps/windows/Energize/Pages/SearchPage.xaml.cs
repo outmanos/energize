@@ -244,7 +244,7 @@ public sealed partial class SearchPage : Page
     private async void CreateFood_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new FoodEditorDialog(null, QueryBox.Text?.Trim()) { XamlRoot = XamlRoot };
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() == ContentDialogResult.Primary)
         {
             AppServices.Database.UpsertCustomFood(dialog.ResultFood);
             AppServices.NotifyDataChanged();
@@ -290,12 +290,12 @@ public sealed partial class SearchPage : Page
                 CloseButtonText = "Cancel",
                 DefaultButton = ContentDialogButton.Primary
             };
-            if (await manualDialog.ShowAsync() != ContentDialogResult.Primary)
+            if (await manualDialog.ShowThemedAsync() != ContentDialogResult.Primary)
                 return;
 
             var seed = new Food { Id = Guid.NewGuid().ToString(), Title = food.Title, Ean = food.Ean, Origin = "CUSTOM" };
             var editor = new FoodEditorDialog(seed, asNew: true) { XamlRoot = XamlRoot };
-            if (await editor.ShowAsync() == ContentDialogResult.Primary)
+            if (await editor.ShowThemedAsync() == ContentDialogResult.Primary)
             {
                 AppServices.Database.UpsertCustomFood(editor.ResultFood);
                 AppServices.NotifyDataChanged();
@@ -337,7 +337,7 @@ public sealed partial class SearchPage : Page
             DefaultButton = ContentDialogButton.Primary
         };
 
-        var dialogResult = await dialog.ShowAsync();
+        var dialogResult = await dialog.ShowThemedAsync();
         if (dialogResult == ContentDialogResult.Secondary)
         {
             var saved = food.DeepClone();

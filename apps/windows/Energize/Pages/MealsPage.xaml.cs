@@ -28,7 +28,7 @@ public sealed partial class MealsPage : Page
     private async void CreateMeal_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new MealEditorDialog { XamlRoot = XamlRoot };
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary && dialog.ResultMeal is not null)
+        if (await dialog.ShowThemedAsync() == ContentDialogResult.Primary && dialog.ResultMeal is not null)
         {
             AppServices.Database.UpsertMeal(dialog.ResultMeal);
             ShowStatus($"Saved {dialog.ResultMeal.Title}.", InfoBarSeverity.Success);
@@ -42,7 +42,7 @@ public sealed partial class MealsPage : Page
         if (meal is null) return;
 
         var dialog = new MealEditorDialog(meal) { XamlRoot = XamlRoot };
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary && dialog.ResultMeal is not null)
+        if (await dialog.ShowThemedAsync() == ContentDialogResult.Primary && dialog.ResultMeal is not null)
         {
             AppServices.Database.UpsertMeal(dialog.ResultMeal);
             ShowStatus($"Saved {dialog.ResultMeal.Title}.", InfoBarSeverity.Success);
@@ -63,7 +63,7 @@ public sealed partial class MealsPage : Page
             {
                 XamlRoot = XamlRoot
             };
-            if (await servingDialog.ShowAsync() != ContentDialogResult.Primary)
+            if (await servingDialog.ShowThemedAsync() != ContentDialogResult.Primary)
                 return;
             servingName = servingDialog.ResultServingName;
             quantity = servingDialog.ResultQuantity;
@@ -113,7 +113,7 @@ public sealed partial class MealsPage : Page
             DefaultButton = ContentDialogButton.Close
         };
 
-        if (await confirm.ShowAsync() != ContentDialogResult.Primary)
+        if (await confirm.ShowThemedAsync() != ContentDialogResult.Primary)
             return;
 
         AppServices.Database.DeleteMeal(meal.Id);

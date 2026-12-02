@@ -182,7 +182,7 @@ public sealed partial class SettingsPage : Page
         if (OpenFoodFactsToggle.IsOn)
         {
             var consent = new OnlineSourceConsentDialog { XamlRoot = XamlRoot };
-            if (await consent.ShowAsync() != ContentDialogResult.Primary)
+            if (await consent.ShowThemedAsync() != ContentDialogResult.Primary)
             {
                 _loading = true;
                 OpenFoodFactsToggle.IsOn = false;
@@ -317,7 +317,7 @@ public sealed partial class SettingsPage : Page
     private async void ShowIntroduction_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new IntroductionDialog(isReplay: true) { XamlRoot = XamlRoot };
-        await dialog.ShowAsync();
+        await dialog.ShowThemedAsync();
     }
     private void OpenDataFolder_Click(object sender, RoutedEventArgs e)
     {

@@ -349,7 +349,7 @@ public sealed partial class TodayPage : Page
     private async void AddCustomFoodFromQuickAdd_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new FoodEditorDialog(null, FoodSearchBox.Text?.Trim()) { XamlRoot = XamlRoot };
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() == ContentDialogResult.Primary)
         {
             AppServices.Database.UpsertCustomFood(dialog.ResultFood);
             AppServices.NotifyDataChanged();
@@ -386,7 +386,7 @@ public sealed partial class TodayPage : Page
             Title = "Add food",
             PrimaryButtonText = "Add"
         };
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary || !dialog.WasConfirmed)
+        if (await dialog.ShowThemedAsync() != ContentDialogResult.Primary || !dialog.WasConfirmed)
             return;
 
         draft.Amount = dialog.ResultAmount;
@@ -400,7 +400,7 @@ public sealed partial class TodayPage : Page
             return;
 
         var dialog = new FoodEditorDialog(food) { XamlRoot = XamlRoot };
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() == ContentDialogResult.Primary)
         {
             AppServices.Database.UpsertCustomFood(dialog.ResultFood);
             AppServices.NotifyDataChanged();
@@ -430,7 +430,7 @@ public sealed partial class TodayPage : Page
             {
                 XamlRoot = XamlRoot
             };
-            if (await servingDialog.ShowAsync() != ContentDialogResult.Primary)
+            if (await servingDialog.ShowThemedAsync() != ContentDialogResult.Primary)
                 return;
             servingName = servingDialog.ResultServingName;
             quantity = servingDialog.ResultQuantity;
@@ -540,7 +540,7 @@ public sealed partial class TodayPage : Page
     private async Task EditTrackedAmountAsync(FoodTracked food)
     {
         var dialog = new TrackedFoodEditDialog(food) { XamlRoot = XamlRoot };
-        await dialog.ShowAsync();
+        await dialog.ShowThemedAsync();
         if (!dialog.WasConfirmed)
             return;
 
@@ -569,7 +569,7 @@ public sealed partial class TodayPage : Page
             DefaultButton = ContentDialogButton.Primary
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() != ContentDialogResult.Primary)
             return;
 
         var dateMs = BackupJson.LocalDateTimeToUnixMs(_selectedDate.Date + picker.Time);
@@ -662,7 +662,7 @@ public sealed partial class TodayPage : Page
             DefaultButton = ContentDialogButton.Primary
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary || picker.Date is not DateTimeOffset date)
+        if (await dialog.ShowThemedAsync() != ContentDialogResult.Primary || picker.Date is not DateTimeOffset date)
             return;
 
         CopyFoodsToDate(foods, date.DateTime);
@@ -698,7 +698,7 @@ public sealed partial class TodayPage : Page
             DefaultButton = ContentDialogButton.Primary
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() != ContentDialogResult.Primary)
             return;
 
         var title = nameBox.Text.Trim();

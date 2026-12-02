@@ -80,7 +80,7 @@ public sealed partial class TodayPage
     private async Task EditTrackedAmountV2Async(FoodTracked food)
     {
         var dialog = new TrackedFoodEditDialog(food) { XamlRoot = XamlRoot };
-        await dialog.ShowAsync();
+        await dialog.ShowThemedAsync();
         if (!dialog.WasConfirmed)
             return;
 
@@ -109,7 +109,7 @@ public sealed partial class TodayPage
             CloseButtonText = "Cancel",
             DefaultButton = ContentDialogButton.Primary
         };
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() != ContentDialogResult.Primary)
             return;
 
         var dateMs = BackupJson.LocalDateTimeToUnixMs(_selectedDate.Date + picker.Time);

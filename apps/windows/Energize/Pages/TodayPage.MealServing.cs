@@ -17,7 +17,7 @@ public sealed partial class TodayPage
         {
             XamlRoot = XamlRoot
         };
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() != ContentDialogResult.Primary)
             return;
 
         var scaledItems = template.CreateServingItems(dialog.ResultServingName, dialog.ResultQuantity)

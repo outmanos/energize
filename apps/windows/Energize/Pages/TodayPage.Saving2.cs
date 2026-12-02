@@ -35,7 +35,7 @@ public sealed partial class TodayPage
             error.Visibility = Visibility.Visible;
             nameBox.Focus(FocusState.Programmatic);
         };
-        return await dialog.ShowAsync() == ContentDialogResult.Primary ? nameBox.Text.Trim() : null;
+        return await dialog.ShowThemedAsync() == ContentDialogResult.Primary ? nameBox.Text.Trim() : null;
     }
 
     private static MealTemplate CreateMealTemplateV2(string title, IEnumerable<FoodTracked> items)

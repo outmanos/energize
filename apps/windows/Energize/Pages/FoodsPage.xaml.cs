@@ -75,7 +75,7 @@ public sealed partial class FoodsPage : Page
     private async void AddFood_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new FoodEditorDialog(null) { XamlRoot = XamlRoot };
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() == ContentDialogResult.Primary)
         {
             AppServices.Database.UpsertCustomFood(dialog.ResultFood);
             ShowStatus($"Added {dialog.ResultFood.Title}.", InfoBarSeverity.Success);
@@ -134,7 +134,7 @@ public sealed partial class FoodsPage : Page
         if (food is null) return;
 
         var dialog = new FoodEditorDialog(food) { XamlRoot = XamlRoot };
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() == ContentDialogResult.Primary)
         {
             AppServices.Database.UpsertCustomFood(dialog.ResultFood);
             ShowStatus($"Saved {dialog.ResultFood.Title}.", InfoBarSeverity.Success);
@@ -158,7 +158,7 @@ public sealed partial class FoodsPage : Page
             DefaultButton = ContentDialogButton.Close
         };
 
-        if (await confirm.ShowAsync() != ContentDialogResult.Primary)
+        if (await confirm.ShowThemedAsync() != ContentDialogResult.Primary)
             return;
 
         AppServices.Database.DeleteCustomFood(food.Id);

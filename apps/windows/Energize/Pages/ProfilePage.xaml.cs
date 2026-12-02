@@ -296,7 +296,7 @@ public sealed partial class ProfilePage : Page
             DefaultButton = ContentDialogButton.Primary
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await dialog.ShowThemedAsync() != ContentDialogResult.Primary)
             return;
 
         _loading = true;
@@ -375,7 +375,7 @@ public sealed partial class ProfilePage : Page
             DefaultButton = ContentDialogButton.Close
         };
 
-        await dialog.ShowAsync();
+        await dialog.ShowThemedAsync();
     }
 
     private static TextBlock CreateCalculationInfoText(string text) => new()

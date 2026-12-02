@@ -77,7 +77,7 @@ public sealed partial class BackupPage : Page
                     DefaultButton = ContentDialogButton.Close
                 };
 
-                if (await confirm.ShowAsync() != ContentDialogResult.Primary)
+                if (await confirm.ShowThemedAsync() != ContentDialogResult.Primary)
                     return;
             }
 
@@ -174,7 +174,7 @@ public sealed partial class BackupPage : Page
         passwordBox.PasswordChanged += (_, _) =>
             dialog.IsPrimaryButtonEnabled = !string.IsNullOrEmpty(passwordBox.Password);
 
-        return await dialog.ShowAsync() == ContentDialogResult.Primary
+        return await dialog.ShowThemedAsync() == ContentDialogResult.Primary
             ? passwordBox.Password
             : null;
     }

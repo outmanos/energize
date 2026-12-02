@@ -109,7 +109,7 @@ public sealed partial class TodayPage
             CloseButtonText = "Cancel",
             DefaultButton = ContentDialogButton.Primary
         };
-        return await dialog.ShowAsync() == ContentDialogResult.Primary && picker.Date is DateTimeOffset date
+        return await dialog.ShowThemedAsync() == ContentDialogResult.Primary && picker.Date is DateTimeOffset date
             ? date.DateTime : null;
     }
 }
