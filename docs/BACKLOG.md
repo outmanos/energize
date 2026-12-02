@@ -19,6 +19,7 @@ Open work only. Completed items are tracked in git history.
 | B-019 | Later | Platform | Linux desktop app | Avalonia implementation |
 | B-033 | Medium | GitHub | Add a translation issue type | Create a dedicated GitHub issue type for translation reports and link it from CONTRIBUTING.md |
 | B-034 | High | Localization | Localize code-generated UI text | Status messages, dialog titles, menu items, tooltips and dynamic labels still include English strings outside the resource files |
+| B-035 | Medium | History and charts | Add nutrition charts and trends | Start with calories over time, then add macros and micronutrients with date ranges |
 | R-004 | High | Release | Final regression pass | Test every release item on a clean install and an upgrade |
 | R-005 | High | Release | Create the public `energize` monorepo | Single clean initial commit with AGPL license |
 | R-006 | High | Release | Package version 1.0.0 | Installer and upgrade verification |
