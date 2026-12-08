@@ -51,7 +51,7 @@ The check that proves it.
 |---|---|
 | `id`, `title`, `status`, `area`, `platform`, `opened` | Required. `opened` is the date the item was first written down. |
 | `status` | `open`, `blocked`, `parked`, `done` or `wontfix`. |
-| `area` | `desktop`, `tracking`, `search`, `meals`, `profile`, `backup`, `updates`, `localization`, `accessibility`, `navigation`, `charts`, `tests`, `docs`, `release`, `sync`, `android`, `linux`, `github` or `ci`. |
+| `area` | `desktop`, `tracking`, `search`, `meals`, `profile`, `backup`, `updates`, `localization`, `accessibility`, `navigation`, `charts`, `settings`, `tests`, `docs`, `release`, `sync`, `android`, `linux`, `github` or `ci`. |
 | `platform` | `windows`, `linux`, `android` or `all`. |
 | `priority` | Optional: `high`, `medium` or `later`. Set only when there is a reason to rank it. |
 | `decided` | Optional: the owner decision or document the ticket rests on. |

@@ -25,7 +25,7 @@ INDEX = os.path.join(DIR, "INDEX.md")
 STATUSES = ["open", "blocked", "parked", "done", "wontfix"]
 OPEN = {"open", "blocked", "parked"}
 AREAS = ["desktop", "tracking", "search", "meals", "profile", "backup", "updates", "localization",
-         "accessibility", "navigation", "charts", "tests", "docs", "release", "sync", "android", "linux", "github", "ci"]
+         "accessibility", "navigation", "charts", "settings", "tests", "docs", "release", "sync", "android", "linux", "github", "ci"]
 PLATFORMS = ["windows", "linux", "android", "all"]
 PRIORITIES = ["high", "medium", "later"]
 REQUIRED = ["id", "title", "status", "area", "platform", "opened"]
