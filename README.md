@@ -46,7 +46,7 @@ Requirements:
 
 ### Save compatibility
 
-Energize Desktop encrypted exports are fully compatible with Energize. Plain JSON exports are for desktop import and inspection only. Plain JSON exports are for desktop import and inspection only.
+Energize Desktop encrypted exports are fully compatible with Energize. Plain JSON exports are for desktop import and inspection only.
 
 ## Roadmap
 
@@ -55,7 +55,7 @@ We plan to fork the Android app, redesign it in Material Design and add real-tim
 For details, see:
 
 - [Roadmap](docs/ROADMAP.md)
-- [Backlog](docs/BACKLOG.md)
+- [Backlog](docs/tickets/INDEX.md)
 - [Feature parity](docs/PARITY.md)
 
 ## Contributing

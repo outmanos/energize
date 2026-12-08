@@ -7,6 +7,8 @@ apps/windows/Energize/   WinUI 3 desktop client
 tests/Verifier/          Synthetic-data verification harness
 installer/               Windows installer
 docs/                    Architecture and product notes
+docs/tickets/            One Markdown file per backlog item
+tools/tickets.py         Ticket validator and index generator
 ```
 
 ## Planned
